@@ -510,6 +510,171 @@
       padding-block-start: 0.25rem;
     }
 
+    /* Compact Inline Hero Email Capture */
+    .hero-capture {
+      display: grid;
+      gap: 0.5rem;
+      max-inline-size: 34rem;
+      padding-block-start: 0.25rem;
+    }
+
+    .hero-capture-form {
+      display: grid;
+      gap: 0.45rem;
+    }
+
+    .hero-capture-form[hidden],
+    .lead-form[hidden] {
+      display: none;
+    }
+
+    .hero-capture-label {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .hero-capture-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.625rem;
+    }
+
+    @media (min-width: 32rem) {
+      .hero-capture-row {
+        flex-direction: row;
+        align-items: stretch;
+      }
+    }
+
+    .hero-capture-row input[type="email"] {
+      flex: 1 1 auto;
+      min-inline-size: 0;
+      min-block-size: 3.125rem;
+      padding: 0.7rem 0.95rem;
+      border: 1.5px solid var(--border-ui);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      font-size: max(1rem, 1em);
+      color: var(--ink);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .hero-capture-row input[type="email"]::placeholder {
+      color: #6b747c;
+    }
+
+    .hero-capture-row input[type="email"]:is(:user-invalid, .user-invalid-fallback) {
+      border-color: var(--error);
+      background: var(--error-bg);
+    }
+
+    .hero-capture-row input[type="email"]:is(:user-valid, .user-valid-fallback) {
+      border-color: var(--success);
+    }
+
+    .hero-capture-form:has(input:is(:user-invalid, .user-invalid-fallback)) .hero-error-msg {
+      display: flex;
+    }
+
+    .hero-capture-row .btn {
+      flex-shrink: 0;
+      min-block-size: 3.125rem;
+      padding-inline: 1.25rem;
+      white-space: nowrap;
+    }
+
+    .hero-secondary-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.35rem 1.25rem;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    .hero-text-link {
+      font-weight: 600;
+      color: var(--ink);
+      text-decoration: underline;
+      text-underline-offset: 0.25em;
+    }
+
+    .hero-text-link:hover {
+      color: var(--accent);
+    }
+
+    .hero-capture-done {
+      display: grid;
+      gap: 0.625rem;
+      padding: 1rem 1.125rem;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--success);
+      background: var(--success-bg);
+      color: var(--ink);
+    }
+
+    .hero-capture-done[hidden] {
+      display: none;
+    }
+
+    .hero-capture-done strong {
+      color: var(--success);
+      font-size: 0.9375rem;
+    }
+
+    .hero-capture-done p {
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+    }
+
+    .hero-done-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem 1rem;
+    }
+
+    .hero-reset-link {
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+      cursor: pointer;
+    }
+
+    .hero-reset-link:hover {
+      color: var(--ink);
+    }
+
+    .prefill-note {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .prefill-note[hidden] {
+      display: none;
+    }
+
+    .form-submit-error {
+      padding: 0.75rem 0.95rem;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--error);
+      background: var(--error-bg);
+      color: var(--error);
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+
+    .form-submit-error[hidden] {
+      display: none;
+    }
+
     .trust-strip {
       display: flex;
       flex-wrap: wrap;
@@ -2212,9 +2377,52 @@
             Cut visual production costs by up to 70% and launch campaigns in days instead of weeks. We turn basic phone photos, CAD files, and 2D floor plans into high-converting D2C campaign shots, B2B catalog renders, and interactive 3D property tours.
           </p>
 
-          <div class="hero-ctas">
-            <a href="#sample-form" class="btn btn-primary">Claim Your Free Custom Sample</a>
-            <a href="#roi-comparison" class="btn btn-secondary">See ROI Comparison</a>
+          <div class="hero-capture">
+            <form id="hero-lead-form" class="hero-capture-form" action="#sample-form" method="POST" novalidate aria-label="Quick free sample request">
+              <div class="hp-field" aria-hidden="true">
+                <label for="hero-fax">Leave this field blank</label>
+                <input type="text" id="hero-fax" name="company_fax" tabindex="-1" autocomplete="off">
+              </div>
+
+              <label for="hero-email" class="hero-capture-label">Work email for your free custom sample</label>
+              <div class="hero-capture-row">
+                <input
+                  type="email"
+                  id="hero-email"
+                  name="work_email"
+                  required
+                  inputmode="email"
+                  autocomplete="email"
+                  autocorrect="off"
+                  autocapitalize="none"
+                  spellcheck="false"
+                  enterkeyhint="go"
+                  placeholder="name@company.com"
+                  aria-describedby="hero-capture-hint"
+                  aria-invalid="false"
+                  data-error="hero-email-error"
+                >
+                <button type="submit" class="btn btn-primary" id="hero-submit-btn">Claim Free Sample</button>
+              </div>
+              <span id="hero-email-error" class="error-msg hero-error-msg">
+                <span role="img" aria-label="Error">!</span>
+                <span>Enter a valid work email address in the format name@company.com.</span>
+              </span>
+              <span id="hero-submit-error" class="form-submit-error" role="alert" hidden></span>
+              <div class="hero-secondary-row">
+                <span id="hero-capture-hint">No credit card or retainer. Replies in 1 business day.</span>
+                <a href="#roi-comparison" class="hero-text-link">See ROI Comparison &darr;</a>
+              </div>
+            </form>
+
+            <div id="hero-capture-done" class="hero-capture-done" role="status" aria-live="polite" hidden>
+              <strong id="hero-done-heading" tabindex="-1">Email saved for your free sample</strong>
+              <p id="hero-done-summary">We pre-filled your email below so you can add your industry or product link anytime.</p>
+              <div class="hero-done-actions">
+                <a href="#sample-form" class="btn btn-dark btn-sm" id="hero-complete-link">Add industry &amp; link (15 sec) &darr;</a>
+                <button type="button" class="hero-reset-link" id="hero-reset-btn">Use a different email</button>
+              </div>
+            </div>
           </div>
 
           <ul class="trust-strip" aria-label="Service guarantees">
@@ -2848,7 +3056,7 @@
         </div>
 
         <div class="form-card">
-          <form id="lead-form" class="lead-form" action="#sample-form" method="POST" novalidate aria-labelledby="form-heading" data-endpoint="">
+          <form id="lead-form" class="lead-form" action="#sample-form" method="POST" novalidate aria-labelledby="form-heading">
             <!-- Honeypot spam protection (hidden from users and assistive tech) -->
             <div class="hp-field" aria-hidden="true">
               <label for="company-fax">Leave this field blank</label>
@@ -2858,6 +3066,7 @@
             <div class="field">
               <label for="work-email">Work Email <span aria-hidden="true">*</span></label>
               <span id="work-email-hint" class="hint">Format: name@company.com — used strictly to deliver your sample proof.</span>
+              <span id="prefill-note" class="prefill-note" hidden>Pre-filled from above — just pick your industry &amp; optional link.</span>
               <input
                 type="email"
                 id="work-email"
@@ -2952,6 +3161,7 @@
               </span>
             </div>
 
+            <span id="form-submit-error" class="form-submit-error" role="alert" hidden></span>
             <button type="submit" class="btn btn-primary form-submit" id="lead-submit-btn">Claim Your Free Custom Sample</button>
             <p class="form-footnote">No obligations. Your free sample brief stays confidential and is never shared with third parties.</p>
           </form>
@@ -2959,8 +3169,8 @@
           <div id="form-success" class="form-success" role="status" aria-live="polite" hidden>
             <h3 id="form-success-heading" tabindex="-1">Sample brief ready</h3>
             <p id="form-success-summary">We have queued your brief and will follow up within 1 business day.</p>
-            <p style="font-size: 0.8125rem; color: var(--text-secondary);">
-              <strong>Integration note:</strong> Connect your CRM or form handler by setting the <code>data-endpoint</code> attribute on <code>#lead-form</code> (no third-party backend was contacted in this local preview).
+            <p id="form-preview-note" style="font-size: 0.8125rem; color: var(--text-secondary);">
+              <strong>Setup note:</strong> Replace <code>MAKE_WEBHOOK_URL</code> at the top of <code>app.js</code> with your live Make.com webhook URL (running in local preview mode right now).
             </p>
             <button type="button" class="btn btn-secondary btn-sm" id="form-reset-btn" style="justify-self: start;">Submit Another Brief</button>
           </div>

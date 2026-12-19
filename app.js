@@ -1,7 +1,54 @@
 // Supercraft Media — Core Lightweight Interactions (ES6 Module, zero dependencies)
 
+// Live Make.com Custom Webhook URL used by BOTH the Hero and Bottom lead forms.
+const MAKE_WEBHOOK_URL = 'https://hook.us2.make.com/qw5v4hojglthjysrk8itk699yyl2xo2o';
+
 (() => {
   'use strict';
+
+  const isPlaceholderWebhook = (url) => !url || url.includes('REPLACE_WITH_YOUR_WEBHOOK_ID');
+
+  const getOrCreateLeadId = () => {
+    const key = 'scm_lead_id';
+    try {
+      const existing = sessionStorage.getItem(key);
+      if (existing) return existing;
+      const fresh =
+        typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
+          ? crypto.randomUUID()
+          : `lead-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+      sessionStorage.setItem(key, fresh);
+      return fresh;
+    } catch {
+      return `lead-${Date.now()}`;
+    }
+  };
+
+  // CORS-safe POST to Make.com Custom Webhook:
+  // Uses application/x-www-form-urlencoded (URLSearchParams) with no custom headers,
+  // avoiding OPTIONS preflight requests and letting Make.com map every field directly.
+  const postLeadToMake = async (payload) => {
+    const endpoint = MAKE_WEBHOOK_URL.trim();
+    if (isPlaceholderWebhook(endpoint)) {
+      console.info('[Supercraft preview] Webhook placeholder active — payload not sent:', payload);
+      return { preview: true };
+    }
+
+    const body = new URLSearchParams();
+    Object.entries(payload).forEach(([k, v]) => {
+      body.append(k, String(v ?? ''));
+    });
+
+    const res = await fetch(endpoint, {
+      method: 'POST',
+      body
+    });
+
+    if (!res.ok) {
+      throw new Error(`Webhook request failed (${res.status})`);
+    }
+    return { preview: false };
+  };
 
   /* -------------------------------------------------------------------------
    * 1. Accessible Mobile Navigation Dialog
@@ -277,22 +324,42 @@
   }
 
   /* -------------------------------------------------------------------------
-   * 6. Accessible Lead Form Validation (Synced :user-invalid + ARIA + Live Region)
+   * 6. Accessible Lead Forms: Hero Quick Capture + Bottom Full Brief
+   *    (Synced :user-invalid + ARIA + single polite live announcer + Make.com)
    * ---------------------------------------------------------------------- */
+  const heroForm = document.getElementById('hero-lead-form');
+  const heroEmail = document.getElementById('hero-email');
+  const heroSubmitBtn = document.getElementById('hero-submit-btn');
+  const heroSubmitError = document.getElementById('hero-submit-error');
+  const heroDone = document.getElementById('hero-capture-done');
+  const heroDoneHeading = document.getElementById('hero-done-heading');
+  const heroDoneSummary = document.getElementById('hero-done-summary');
+  const heroCompleteLink = document.getElementById('hero-complete-link');
+  const heroResetBtn = document.getElementById('hero-reset-btn');
+
   const leadForm = document.getElementById('lead-form');
+  const workEmailInput = document.getElementById('work-email');
+  const prefillNote = document.getElementById('prefill-note');
+  const formSubmitError = document.getElementById('form-submit-error');
+  const formPreviewNote = document.getElementById('form-preview-note');
   const formSuccess = document.getElementById('form-success');
   const formSuccessHeading = document.getElementById('form-success-heading');
   const formSuccessSummary = document.getElementById('form-success-summary');
   const formResetBtn = document.getElementById('form-reset-btn');
   const submitBtn = document.getElementById('lead-submit-btn');
 
-  if (leadForm) {
+  if (heroForm || leadForm) {
     const supportsUserInvalid = CSS.supports('selector(:user-invalid)');
     const dirtyState = new WeakMap();
     const flagged = new WeakSet();
     const announced = new WeakSet();
     let announceTimer = null;
     let announcedField = null;
+
+    // Hide local preview setup note once a real Make.com URL is configured
+    if (formPreviewNote && !isPlaceholderWebhook(MAKE_WEBHOOK_URL.trim())) {
+      formPreviewNote.hidden = true;
+    }
 
     // Single polite live region for post-blur field error announcements
     const announcer = document.createElement('div');
@@ -354,12 +421,12 @@
       }
     };
 
-    const syncAria = (el, { announce = false } = {}) => {
+    const syncAria = (el, form, { announce = false } = {}) => {
       if (!el?.matches?.('input, select, textarea') || el.name === 'company_fax') return;
       const invalid = isFieldInvalid(el);
 
-      if (el.type === 'radio' && el.name) {
-        const group = Array.from(leadForm.querySelectorAll(`input[type="radio"][name="${CSS.escape(el.name)}"]`));
+      if (el.type === 'radio' && el.name && form) {
+        const group = Array.from(form.querySelectorAll(`input[type="radio"][name="${CSS.escape(el.name)}"]`));
         const groupInvalid = group.some((r) => isFieldInvalid(r));
         group.forEach((r) => {
           r.setAttribute('aria-invalid', groupInvalid ? 'true' : 'false');
@@ -394,141 +461,296 @@
       }
     };
 
-    const controls = Array.from(leadForm.querySelectorAll('input, select, textarea')).filter(
-      (el) => el.name !== 'company_fax'
-    );
-    controls.forEach((el) => syncAria(el));
+    const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
-    leadForm.addEventListener(
-      'blur',
-      (e) => {
-        const el = e.target;
-        if (!el.checkValidity) return;
-        const state = dirtyState.get(el) || { hasInteracted: false, hasBlurred: false };
-        state.hasBlurred = true;
-        dirtyState.set(el, state);
-        if (!supportsUserInvalid && state.hasInteracted) {
-          setFallbackValidity(el, true);
+    const applyCustomConstraints = (el) => {
+      if (!el || typeof el.setCustomValidity !== 'function') return;
+      if (el.type === 'email') {
+        const val = el.value.trim();
+        if (val && !EMAIL_PATTERN.test(val)) {
+          el.setCustomValidity('Enter a valid work email address in the format name@company.com.');
+        } else {
+          el.setCustomValidity('');
         }
-        syncAria(el, { announce: true });
-      },
-      true
-    );
-
-    leadForm.addEventListener('input', (e) => {
-      const el = e.target;
-      if (!el.checkValidity) return;
-      const state = dirtyState.get(el) || { hasInteracted: false, hasBlurred: false };
-      state.hasInteracted = true;
-      dirtyState.set(el, state);
-      if (el.validity.valid) {
-        el.classList.remove('user-invalid-fallback');
-      } else if (!supportsUserInvalid && state.hasBlurred) {
-        setFallbackValidity(el, true);
+      } else if (el.type === 'url') {
+        const val = el.value.trim();
+        if (!val) {
+          el.setCustomValidity('');
+        } else {
+          try {
+            const parsed = new URL(val);
+            const ok = parsed.protocol === 'https:' || parsed.protocol === 'http:';
+            el.setCustomValidity(ok ? '' : 'Enter a complete URL starting with https:// or leave this field blank.');
+          } catch {
+            el.setCustomValidity('Enter a complete URL starting with https:// or leave this field blank.');
+          }
+        }
       }
-      if (el.hasAttribute('aria-invalid')) syncAria(el);
-    });
+    };
 
-    leadForm.addEventListener(
-      'change',
-      (e) => {
+    const wireFormValidation = (form) => {
+      const controls = Array.from(form.querySelectorAll('input, select, textarea')).filter(
+        (el) => el.name !== 'company_fax'
+      );
+      controls.forEach((el) => syncAria(el, form));
+
+      form.addEventListener(
+        'blur',
+        (e) => {
+          const el = e.target;
+          if (!el.checkValidity) return;
+          applyCustomConstraints(el);
+          const state = dirtyState.get(el) || { hasInteracted: false, hasBlurred: false };
+          state.hasBlurred = true;
+          dirtyState.set(el, state);
+          if (!supportsUserInvalid && state.hasInteracted) {
+            setFallbackValidity(el, true);
+          }
+          syncAria(el, form, { announce: true });
+        },
+        true
+      );
+
+      form.addEventListener('input', (e) => {
         const el = e.target;
         if (!el.checkValidity) return;
-        if (el.type === 'radio' && el.name) {
-          leadForm
-            .querySelectorAll(`input[type="radio"][name="${CSS.escape(el.name)}"]`)
-            .forEach((r) => r.classList.remove('user-invalid-fallback'));
-        } else if (el.validity.valid) {
+        if (el.type === 'email' || el.type === 'url') el.setCustomValidity('');
+        const state = dirtyState.get(el) || { hasInteracted: false, hasBlurred: false };
+        state.hasInteracted = true;
+        dirtyState.set(el, state);
+        if (el.validity.valid) {
           el.classList.remove('user-invalid-fallback');
-        } else if (!supportsUserInvalid) {
+        } else if (!supportsUserInvalid && state.hasBlurred) {
           setFallbackValidity(el, true);
         }
-        syncAria(el, { announce: true });
-      },
-      true
-    );
+        if (el.hasAttribute('aria-invalid')) syncAria(el, form);
+      });
 
-    leadForm.addEventListener('submit', async (e) => {
-      e.preventDefault();
+      form.addEventListener(
+        'change',
+        (e) => {
+          const el = e.target;
+          if (!el.checkValidity) return;
+          if (el.type === 'radio' && el.name) {
+            form
+              .querySelectorAll(`input[type="radio"][name="${CSS.escape(el.name)}"]`)
+              .forEach((r) => r.classList.remove('user-invalid-fallback'));
+          } else if (el.validity.valid) {
+            el.classList.remove('user-invalid-fallback');
+          } else if (!supportsUserInvalid) {
+            setFallbackValidity(el, true);
+          }
+          syncAria(el, form, { announce: true });
+        },
+        true
+      );
 
-      // Silent honeypot check
-      const hp = document.getElementById('company-fax');
-      if (hp && hp.value.trim() !== '') return;
+      return controls;
+    };
 
-      // Validate all fields and mark failing controls visibly even under novalidate
-      const firstInvalid = controls.find((el) => !el.checkValidity());
-      if (firstInvalid) {
-        controls.forEach((el) => {
-          if (!el.checkValidity()) {
-            dirtyState.set(el, { hasInteracted: true, hasBlurred: true });
-            setFallbackValidity(el, true, { force: true });
-            announced.add(el); // Focus announces first error; avoid duplicate speech
-            syncAria(el);
+    const prefillBottomEmail = (email) => {
+      if (!workEmailInput || !leadForm) return;
+      workEmailInput.value = email;
+      workEmailInput.setCustomValidity('');
+      workEmailInput.classList.remove('user-invalid-fallback');
+      syncAria(workEmailInput, leadForm);
+      if (prefillNote) prefillNote.hidden = false;
+      // If bottom form was previously submitted, reveal it for enrichment
+      if (leadForm.hidden && formSuccess) {
+        formSuccess.hidden = true;
+        leadForm.hidden = false;
+      }
+    };
+
+    // 6A. Hero Inline Email Capture
+    if (heroForm && heroEmail) {
+      const heroControls = wireFormValidation(heroForm);
+
+      heroForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (heroSubmitError) heroSubmitError.hidden = true;
+
+        const hp = document.getElementById('hero-fax');
+        if (hp && hp.value.trim() !== '') return;
+
+        applyCustomConstraints(heroEmail);
+        if (!heroEmail.checkValidity()) {
+          dirtyState.set(heroEmail, { hasInteracted: true, hasBlurred: true });
+          setFallbackValidity(heroEmail, true, { force: true });
+          announced.add(heroEmail);
+          syncAria(heroEmail, heroForm);
+          heroEmail.focus();
+          return;
+        }
+
+        const email = heroEmail.value.trim().toLowerCase();
+
+        if (heroSubmitBtn) {
+          heroSubmitBtn.disabled = true;
+          heroSubmitBtn.textContent = 'Saving...';
+        }
+
+        try {
+          const result = await postLeadToMake({
+            lead_id: getOrCreateLeadId(),
+            submitted_at: new Date().toISOString(),
+            source: 'hero',
+            work_email: email,
+            industry: '',
+            bottleneck: '',
+            asset_link: '',
+            page_url: window.location.href
+          });
+
+          prefillBottomEmail(email);
+
+          if (heroDone && heroDoneSummary) {
+            const previewTag = result.preview ? ' (preview mode — webhook URL placeholder active)' : '';
+            heroDoneSummary.textContent = `We saved ${email}${previewTag} and pre-filled the brief below so you never type it twice.`;
+            heroForm.hidden = true;
+            heroDone.hidden = false;
+            if (heroDoneHeading) heroDoneHeading.focus();
+          }
+        } catch (err) {
+          console.error('Hero lead submission failed:', err);
+          if (heroSubmitError) {
+            heroSubmitError.textContent =
+              'Could not save right now. Please try again or email hello@supercraftmedia.com directly.';
+            heroSubmitError.hidden = false;
+          }
+        } finally {
+          if (heroSubmitBtn) {
+            heroSubmitBtn.disabled = false;
+            heroSubmitBtn.textContent = 'Claim Free Sample';
+          }
+        }
+      });
+
+      if (heroCompleteLink) {
+        heroCompleteLink.addEventListener('click', (e) => {
+          const firstRadio = document.getElementById('ind-d2c');
+          if (firstRadio) {
+            e.preventDefault();
+            document.getElementById('sample-form')?.scrollIntoView({ behavior: 'smooth' });
+            setTimeout(() => firstRadio.focus({ preventScroll: true }), 450);
           }
         });
-        firstInvalid.focus();
-        return;
       }
 
-      const data = new FormData(leadForm);
-      const email = String(data.get('work_email') || '').trim();
-      const industry = String(data.get('industry') || '');
-      const bottleneck = String(data.get('bottleneck') || '');
-      const assetLink = String(data.get('asset_link') || '').trim();
-
-      const endpoint = leadForm.dataset.endpoint?.trim();
-      if (submitBtn) {
-        submitBtn.disabled = true;
-        submitBtn.textContent = 'Submitting brief...';
-      }
-
-      if (endpoint) {
-        try {
-          const res = await fetch(endpoint, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-            body: JSON.stringify({ work_email: email, industry, bottleneck, asset_link: assetLink })
+      if (heroResetBtn && heroDone) {
+        heroResetBtn.addEventListener('click', () => {
+          heroForm.reset();
+          heroControls.forEach((el) => {
+            dirtyState.delete(el);
+            flagged.delete(el);
+            announced.delete(el);
+            el.classList.remove('user-invalid-fallback', 'user-valid-fallback');
+            el.setAttribute('aria-invalid', 'false');
+            linkError(el, false);
           });
-          if (!res.ok) throw new Error(`Request failed (${res.status})`);
+          if (heroSubmitError) heroSubmitError.hidden = true;
+          heroDone.hidden = true;
+          heroForm.hidden = false;
+          heroEmail.focus();
+        });
+      }
+    }
+
+    // 6B. Bottom Full Brief Lead Form
+    if (leadForm) {
+      const controls = wireFormValidation(leadForm);
+
+      leadForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (formSubmitError) formSubmitError.hidden = true;
+
+        // Silent honeypot check
+        const hp = document.getElementById('company-fax');
+        if (hp && hp.value.trim() !== '') return;
+
+        // Validate all fields (including custom email TLD + http/https URL checks) before calling Make.com
+        controls.forEach((el) => applyCustomConstraints(el));
+        const firstInvalid = controls.find((el) => !el.checkValidity());
+        if (firstInvalid) {
+          controls.forEach((el) => {
+            if (!el.checkValidity()) {
+              dirtyState.set(el, { hasInteracted: true, hasBlurred: true });
+              setFallbackValidity(el, true, { force: true });
+              announced.add(el); // Focus announces first error; avoid duplicate speech
+              syncAria(el, leadForm);
+            }
+          });
+          firstInvalid.focus();
+          return;
+        }
+
+        const data = new FormData(leadForm);
+        const email = String(data.get('work_email') || '').trim().toLowerCase();
+        const industry = String(data.get('industry') || '');
+        const bottleneck = String(data.get('bottleneck') || '');
+        const assetLink = String(data.get('asset_link') || '').trim();
+
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'Submitting brief...';
+        }
+
+        try {
+          await postLeadToMake({
+            lead_id: getOrCreateLeadId(),
+            submitted_at: new Date().toISOString(),
+            source: 'bottom',
+            work_email: email,
+            industry,
+            bottleneck,
+            asset_link: assetLink,
+            page_url: window.location.href
+          });
         } catch (err) {
+          console.error('Bottom lead submission failed:', err);
           if (submitBtn) {
             submitBtn.disabled = false;
             submitBtn.textContent = 'Claim Your Free Custom Sample';
           }
-          announcer.textContent = 'Unable to send right now. Please email hello@supercraftmedia.com directly.';
+          if (formSubmitError) {
+            formSubmitError.textContent =
+              'Unable to send right now. Please try again or email hello@supercraftmedia.com directly.';
+            formSubmitError.hidden = false;
+          }
           return;
         }
-      }
 
-      if (formSuccess && formSuccessSummary) {
-        const linkNote = assetLink ? ` using your reference link (${assetLink})` : '';
-        formSuccessSummary.textContent = `Got it — we prepared a ${industry} sample request focused on "${bottleneck}"${linkNote}. A senior producer will send proof timelines to ${email} within 1 business day.`;
-        leadForm.hidden = true;
-        formSuccess.hidden = false;
-        if (formSuccessHeading) formSuccessHeading.focus();
-      }
-    });
-
-    if (formResetBtn && formSuccess) {
-      formResetBtn.addEventListener('click', () => {
-        leadForm.reset();
-        controls.forEach((el) => {
-          dirtyState.delete(el);
-          flagged.delete(el);
-          announced.delete(el);
-          el.classList.remove('user-invalid-fallback', 'user-valid-fallback');
-          el.setAttribute('aria-invalid', 'false');
-          linkError(el, false);
-        });
-        if (submitBtn) {
-          submitBtn.disabled = false;
-          submitBtn.textContent = 'Claim Your Free Custom Sample';
+        if (formSuccess && formSuccessSummary) {
+          const linkNote = assetLink ? ` using your reference link (${assetLink})` : '';
+          formSuccessSummary.textContent = `Got it — we prepared a ${industry} sample request focused on "${bottleneck}"${linkNote}. A senior producer will send proof timelines to ${email} within 1 business day.`;
+          leadForm.hidden = true;
+          formSuccess.hidden = false;
+          if (formSuccessHeading) formSuccessHeading.focus();
         }
-        formSuccess.hidden = true;
-        leadForm.hidden = false;
-        const emailInput = document.getElementById('work-email');
-        if (emailInput) emailInput.focus();
       });
+
+      if (formResetBtn && formSuccess) {
+        formResetBtn.addEventListener('click', () => {
+          leadForm.reset();
+          if (prefillNote) prefillNote.hidden = true;
+          if (formSubmitError) formSubmitError.hidden = true;
+          controls.forEach((el) => {
+            dirtyState.delete(el);
+            flagged.delete(el);
+            announced.delete(el);
+            el.classList.remove('user-invalid-fallback', 'user-valid-fallback');
+            el.setAttribute('aria-invalid', 'false');
+            linkError(el, false);
+          });
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Claim Your Free Custom Sample';
+          }
+          formSuccess.hidden = true;
+          leadForm.hidden = false;
+          if (workEmailInput) workEmailInput.focus();
+        });
+      }
     }
   }
 })();
