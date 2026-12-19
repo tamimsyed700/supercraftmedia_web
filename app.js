@@ -141,7 +141,7 @@
   /* -------------------------------------------------------------------------
    * 4. Accessible Industry Solutions Tabs (with hidden="until-found")
    * ---------------------------------------------------------------------- */
-  const tablist = document.querySelector('[role="tablist"]');
+  const tablist = document.querySelector('#solutions [role="tablist"]');
   if (tablist) {
     const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
     const panels = tabs.map((tab) => {
@@ -234,6 +234,47 @@
       }
     });
   });
+
+  /* -------------------------------------------------------------------------
+   * 5B. Lazy-Loaded Sample & Concept Portfolio Gallery (IntersectionObserver)
+   * ---------------------------------------------------------------------- */
+  const portfolioSection = document.getElementById('portfolio');
+  let portfolioPromise = null;
+
+  const ensurePortfolioLoaded = async (preferredKey = null) => {
+    if (!portfolioSection) return;
+    if (!portfolioPromise) {
+      portfolioPromise = import('./portfolio.js');
+    }
+    try {
+      const mod = await portfolioPromise;
+      mod.initPortfolio(preferredKey);
+    } catch (err) {
+      console.error('Could not load concept portfolio:', err);
+    }
+  };
+
+  if (portfolioSection) {
+    // Immediately load requested tab if clicked before observer fires
+    portfolioSection.querySelectorAll('#portfolio-tablist [role="tab"]').forEach((tab) => {
+      tab.addEventListener('click', () => ensurePortfolioLoaded(tab.dataset.portfolioKey), { once: true });
+    });
+
+    if ('IntersectionObserver' in window) {
+      const pObserver = new IntersectionObserver(
+        (entries, obs) => {
+          if (entries.some((entry) => entry.isIntersecting)) {
+            ensurePortfolioLoaded();
+            obs.disconnect();
+          }
+        },
+        { rootMargin: '400px 0px' }
+      );
+      pObserver.observe(portfolioSection);
+    } else {
+      ensurePortfolioLoaded();
+    }
+  }
 
   /* -------------------------------------------------------------------------
    * 6. Accessible Lead Form Validation (Synced :user-invalid + ARIA + Live Region)

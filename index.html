@@ -1794,12 +1794,272 @@
       }
     }
 
+    /* Concept Portfolio Gallery & High-Res Lightbox */
+    .portfolio-stage {
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    .portfolio-input-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1.25rem;
+      padding: 1.125rem 1.25rem;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .portfolio-blank-thumb {
+      inline-size: 6.5rem;
+      aspect-ratio: 1 / 1;
+      flex-shrink: 0;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: #ffffff;
+      padding: 0.375rem;
+      display: grid;
+      place-items: center;
+    }
+
+    .portfolio-blank-thumb img {
+      inline-size: 100%;
+      block-size: 100%;
+      object-fit: contain;
+    }
+
+    .portfolio-input-copy {
+      display: grid;
+      gap: 0.3rem;
+      flex: 1 1 16rem;
+    }
+
+    .portfolio-spec-badge {
+      justify-self: start;
+      padding: 0.2rem 0.625rem;
+      border-radius: 999px;
+      background: var(--copper-soft);
+      color: var(--copper);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .portfolio-input-copy h3 {
+      font-size: 1.125rem;
+    }
+
+    .portfolio-input-copy p {
+      font-size: 0.9375rem;
+      color: var(--text-secondary);
+    }
+
+    .portfolio-grid {
+      display: grid;
+      gap: 1.125rem;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+    }
+
+    .portfolio-card {
+      padding: 0;
+      margin: 0;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      overflow: hidden;
+      text-align: start;
+      cursor: pointer;
+      display: grid;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .portfolio-card:hover {
+      border-color: var(--accent);
+      box-shadow: var(--shadow-md);
+    }
+
+    .portfolio-frame {
+      inline-size: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: var(--surface-sand);
+    }
+
+    .portfolio-frame img {
+      inline-size: 100%;
+      block-size: 100%;
+      object-fit: cover;
+      transition: transform 0.25s ease;
+    }
+
+    .portfolio-frame-square {
+      background: #f0eee9;
+    }
+
+    .portfolio-frame-square img {
+      object-fit: contain;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .portfolio-card:hover .portfolio-frame img {
+        transform: scale(1.025);
+      }
+    }
+
+    .portfolio-card-meta {
+      padding: 0.85rem 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.875rem;
+    }
+
+    .portfolio-card-meta strong {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .portfolio-card-meta span {
+      flex-shrink: 0;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .portfolio-disclaimer {
+      margin-block-start: 1.5rem;
+      padding: 0.9rem 1.125rem;
+      border-inline-start: 3px solid var(--border-ui);
+      background: var(--surface-muted);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+    }
+
+    /* Native Lightbox Dialog */
+    dialog.portfolio-lightbox {
+      inline-size: min(74rem, 94vw);
+      max-inline-size: 94vw;
+      max-block-size: 94dvh;
+      padding: 0;
+      border: 1px solid #354048;
+      border-radius: var(--radius-lg);
+      background: var(--ink);
+      color: #f4f3ef;
+      box-shadow: 0 24px 64px rgb(0 0 0 / 0.55);
+      overflow: hidden;
+    }
+
+    dialog.portfolio-lightbox::backdrop {
+      background: rgb(10 14 17 / 0.84);
+    }
+
+    .lb-inner {
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr) auto;
+      max-block-size: 94dvh;
+    }
+
+    .lb-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.875rem 1.25rem;
+      border-block-end: 1px solid #2b343b;
+    }
+
+    .lb-head strong {
+      font-size: 1rem;
+      color: #ffffff;
+    }
+
+    .lb-counter {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: #c9d2d8;
+      font-variant-numeric: tabular-nums;
+      margin-inline-start: 0.75rem;
+    }
+
+    .lb-close {
+      min-inline-size: 2.625rem;
+      min-block-size: 2.625rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1.5px solid #6b7680;
+      border-radius: var(--radius-sm);
+      background: #1d2428;
+      color: #ffffff;
+      cursor: pointer;
+    }
+
+    .lb-media {
+      background: #0b0e11;
+      display: grid;
+      place-items: center;
+      overflow: auto;
+      padding: 0.75rem;
+    }
+
+    .lb-media img {
+      max-inline-size: 100%;
+      max-block-size: 72dvh;
+      inline-size: auto;
+      block-size: auto;
+      object-fit: contain;
+      border-radius: var(--radius-sm);
+    }
+
+    .lb-foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1rem;
+      padding: 0.875rem 1.25rem;
+      border-block-start: 1px solid #2b343b;
+      font-size: 0.875rem;
+      color: #d2dae0;
+    }
+
+    .lb-nav {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .lb-btn {
+      min-block-size: 2.5rem;
+      padding: 0.45rem 0.95rem;
+      border: 1.5px solid #6b7680;
+      border-radius: var(--radius-sm);
+      background: #1d2428;
+      color: #ffffff;
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .lb-btn:hover {
+      background: #2c363d;
+    }
+
     @media (forced-colors: active) {
       .btn,
       .stat-card,
       .case-card,
       .form-card,
       .panel-card,
+      .portfolio-card,
+      .portfolio-input-strip,
       .hotspot-pin {
         border: 1px solid CanvasText;
       }
@@ -2348,6 +2608,34 @@
       </div>
     </section>
 
+    <!-- 5B. Sample & Concept Portfolio (Lazy-Loaded WebP Suites + Full-HD Lightbox) -->
+    <section id="portfolio" class="section cv-auto" aria-labelledby="portfolio-heading">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Sample &amp; Concept Portfolio</p>
+          <h2 id="portfolio-heading">One Plain Packshot In. A Full Campaign Library Out.</h2>
+          <p class="section-lead">
+            Select any retail concept suite below to inspect the white-background input image alongside the studio and lifestyle campaign outputs. Click any frame to inspect crisp full-HD detail in our lightbox viewer.
+          </p>
+        </div>
+
+        <div class="tablist" id="portfolio-tablist" role="tablist" aria-label="Sample concept brands">
+          <button type="button" role="tab" id="ptab-maple" data-portfolio-key="maple-syrup" aria-selected="true" tabindex="0">Maple Syrup (7)</button>
+          <button type="button" role="tab" id="ptab-monk" data-portfolio-key="monk-fruit" aria-selected="false" tabindex="-1">Chocolate Monk Fruit (7)</button>
+          <button type="button" role="tab" id="ptab-stevia" data-portfolio-key="stevia-drops" aria-selected="false" tabindex="-1">Organic Stevia (8)</button>
+          <button type="button" role="tab" id="ptab-xylitol" data-portfolio-key="xylitol" aria-selected="false" tabindex="-1">Xylitol Pouch (9)</button>
+        </div>
+
+        <div id="portfolio-stage" class="portfolio-stage" role="tabpanel" aria-labelledby="ptab-maple">
+          <p style="color: var(--text-secondary); font-size: 0.9375rem;">Loading concept suite previews&hellip;</p>
+        </div>
+
+        <p class="portfolio-disclaimer">
+          <strong>Note on sample brands:</strong> All retail brands displayed above (365 Whole Foods Market, NOW Real Food, and Prescribed For Life) are independent <em>sample/concept demonstrations</em> created to illustrate potential campaign output—not endorsed clients or commissioned case studies. Thumbnails load lazily as high-efficiency WebP (~98% smaller than raw PNGs with virtually identical label fidelity), and clicking any shot loads the crisp 1920w full-HD preview.
+        </p>
+      </div>
+    </section>
+
     <!-- 6. Client Impact Metrics & Niche Case Studies -->
     <section id="case-studies" class="section section-dark on-dark cv-auto" aria-labelledby="impact-heading">
       <div class="container">
@@ -2609,7 +2897,34 @@
     </div>
   </footer>
 
-  <!-- Single deferred ES module entry point (lazy-imports explorers.js only on user interaction) -->
+  <dialog id="portfolio-lightbox" class="portfolio-lightbox on-dark" aria-labelledby="lb-title" closedby="any">
+    <div class="lb-inner">
+      <div class="lb-head">
+        <div>
+          <strong id="lb-title">Campaign Preview</strong>
+          <span class="lb-counter" id="lb-counter">1 / 7</span>
+        </div>
+        <button type="button" class="lb-close" id="lb-close" aria-label="Close full-size preview">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="6" y1="6" x2="18" y2="18"/>
+            <line x1="18" y1="6" x2="6" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <div class="lb-media">
+        <img id="lb-img" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="" width="1920" height="1080" decoding="async">
+      </div>
+      <div class="lb-foot">
+        <span id="lb-meta">Concept sample preview</span>
+        <div class="lb-nav">
+          <button type="button" class="lb-btn" id="lb-prev">&larr; Previous</button>
+          <button type="button" class="lb-btn" id="lb-next">Next &rarr;</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Single deferred ES module entry point (lazy-imports explorers.js and portfolio.js on demand) -->
   <script type="module" src="app.js"></script>
 </body>
 </html>
