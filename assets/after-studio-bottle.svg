@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" role="img" aria-label="Commercial studio campaign shot of the same skincare bottle on a sunlit travertine stone plinth with crisp amber glass refraction and botanical shadow styling">
+  <defs>
+    <linearGradient id="studioBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#202E2A"/>
+      <stop offset="48%" stop-color="#14372E"/>
+      <stop offset="100%" stop-color="#0D1916"/>
+    </linearGradient>
+    <radialGradient id="keyLight" cx="50%" cy="38%" r="58%">
+      <stop offset="0%" stop-color="#F7C588" stop-opacity="0.34"/>
+      <stop offset="45%" stop-color="#0F5C4A" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#0B1311" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="stoneTop" x1="0" y1="0" x2="1" y2="0.25">
+      <stop offset="0%" stop-color="#F8F3E9"/>
+      <stop offset="100%" stop-color="#DDD2C1"/>
+    </linearGradient>
+    <linearGradient id="stoneFace" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#CFC3B2"/>
+      <stop offset="100%" stop-color="#8B7F70"/>
+    </linearGradient>
+    <linearGradient id="heroAmber" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#2B1205"/>
+      <stop offset="18%" stop-color="#7D3B14"/>
+      <stop offset="36%" stop-color="#DC7B30"/>
+      <stop offset="48%" stop-color="#F7B368"/>
+      <stop offset="66%" stop-color="#A64E1D"/>
+      <stop offset="86%" stop-color="#4A1E0A"/>
+      <stop offset="100%" stop-color="#1C0B03"/>
+    </linearGradient>
+    <linearGradient id="capDark" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#090B0C"/>
+      <stop offset="34%" stop-color="#3B454B"/>
+      <stop offset="56%" stop-color="#1A2024"/>
+      <stop offset="100%" stop-color="#07090A"/>
+    </linearGradient>
+    <linearGradient id="paperCrisp" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#E7DFD1"/>
+      <stop offset="48%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#DCD3C5"/>
+    </linearGradient>
+    <radialGradient id="amberCaustic" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFB366" stop-opacity="0.72"/>
+      <stop offset="60%" stop-color="#D9732B" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#D9732B" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Rich editorial emerald studio cyclorama -->
+  <rect width="1200" height="900" fill="url(#studioBg)"/>
+  <rect width="1200" height="900" fill="url(#keyLight)"/>
+
+  <!-- Sweeping studio horizon arc -->
+  <path d="M0,628 Q600,564 1200,628 L1200,900 L0,900 Z" fill="#0F1D1A"/>
+  <path d="M0,636 Q600,574 1200,636" fill="none" stroke="#4F8A7B" stroke-opacity="0.26" stroke-width="2"/>
+
+  <!-- Soft angled sunlight rays behind bottle -->
+  <polygon points="180,0 480,0 910,900 510,900" fill="#FFE6C4" opacity="0.06"/>
+  <polygon points="560,0 690,0 1120,900 940,900" fill="#FFE6C4" opacity="0.04"/>
+
+  <!-- Sculpted background monolith accent -->
+  <rect x="744" y="138" width="214" height="534" rx="107" fill="#183F35" stroke="#539382" stroke-opacity="0.24" stroke-width="2"/>
+  <rect x="242" y="218" width="160" height="456" rx="80" fill="#0E251F" stroke="#4D897A" stroke-opacity="0.16" stroke-width="2"/>
+
+  <!-- Stepped travertine studio plinth -->
+  <polygon points="274,660 600,602 926,660 600,718" fill="url(#stoneTop)"/>
+  <polygon points="274,660 600,718 600,828 274,768" fill="#B2A695"/>
+  <polygon points="600,718 926,660 926,768 600,828" fill="url(#stoneFace)"/>
+  <!-- Plinth edge highlight -->
+  <polyline points="274,660 600,718 926,660" fill="none" stroke="#FFFFFF" stroke-opacity="0.65" stroke-width="2"/>
+
+  <!-- Caustic light pool projected through amber glass -->
+  <ellipse cx="600" cy="662" rx="164" ry="30" fill="url(#amberCaustic)"/>
+  <ellipse cx="600" cy="656" rx="76" ry="13" fill="#210E05" opacity="0.58"/>
+
+  <!-- Exact centered luxury serum bottle matching the raw silhouette -->
+  <g transform="translate(600,470) translate(-110,-230)">
+    <!-- Dropper bulb -->
+    <path d="M90,34 C90,10 130,10 130,34 L132,74 L88,74 Z" fill="url(#capDark)"/>
+    <!-- Ribbed collar -->
+    <rect x="78" y="72" width="64" height="32" rx="4" fill="url(#capDark)"/>
+    <g stroke="#5D6B73" stroke-width="1.5" opacity="0.68">
+      <line x1="86" y1="75" x2="86" y2="101"/>
+      <line x1="94" y1="75" x2="94" y2="101"/>
+      <line x1="102" y1="75" x2="102" y2="101"/>
+      <line x1="110" y1="75" x2="110" y2="101"/>
+      <line x1="118" y1="75" x2="118" y2="101"/>
+      <line x1="126" y1="75" x2="126" y2="101"/>
+      <line x1="134" y1="75" x2="134" y2="101"/>
+    </g>
+    <rect x="85" y="104" width="50" height="26" fill="#4E230B"/>
+    <rect x="92" y="104" width="12" height="26" fill="#F6B46C" opacity="0.65"/>
+    <!-- Body -->
+    <path d="M85,130 C52,140 30,164 30,204 L30,378 C30,398 58,412 110,412 C162,412 190,398 190,378 L190,204 C190,164 168,140 135,130 Z" fill="url(#heroAmber)"/>
+    <!-- Luminous thick glass bottom -->
+    <path d="M30,354 C30,374 62,386 110,386 C158,386 190,374 190,354 L190,378 C190,398 162,412 110,412 C58,412 30,398 30,378 Z" fill="#F5A65A" opacity="0.48"/>
+    <ellipse cx="110" cy="392" rx="64" ry="10" fill="#FFE0B0" opacity="0.52"/>
+    <!-- Dual rim studio reflections -->
+    <path d="M50,174 C42,190 40,208 40,226 L40,356 C40,366 47,374 56,376 L56,214 C56,196 58,180 66,166 Z" fill="#FFF0D6" opacity="0.72"/>
+    <rect x="166" y="182" width="10" height="176" rx="5" fill="#F8AD63" opacity="0.52"/>
+    <!-- Crisp tactile label -->
+    <rect x="44" y="218" width="132" height="122" rx="3" fill="url(#paperCrisp)"/>
+    <rect x="44" y="218" width="132" height="122" rx="3" fill="none" stroke="#C5B9A7" stroke-width="1"/>
+    <text x="110" y="248" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="2.8" fill="#121619">SOLENNE</text>
+    <line x1="66" y1="258" x2="154" y2="258" stroke="#121619" stroke-opacity="0.28" stroke-width="1"/>
+    <text x="110" y="282" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="600" fill="#121619">Botanical</text>
+    <text x="110" y="300" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#4A5258">Vitamin C Serum</text>
+    <text x="110" y="324" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9.5" font-weight="600" letter-spacing="1.6" fill="#8F4D21">30 ML / 1.0 FL OZ</text>
+  </g>
+
+  <!-- Crisp accent botanical props on plinth edges (water droplets & golden leaf) -->
+  <g fill="#E8B173" opacity="0.72">
+    <circle cx="428" cy="648" r="10"/>
+    <circle cx="425" cy="644" r="3" fill="#FFF7EB"/>
+    <circle cx="456" cy="662" r="6"/>
+    <circle cx="454" cy="660" r="2" fill="#FFF7EB"/>
+    <circle cx="772" cy="646" r="8"/>
+    <circle cx="769" cy="643" r="2.5" fill="#FFF7EB"/>
+  </g>
+</svg>

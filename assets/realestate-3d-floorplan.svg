@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" role="img" aria-label="Sunlit isometric 3D cutaway architectural floor plan of a luxury two-bedroom corner penthouse residence with oak flooring, marble kitchen island, and wraparound terrace">
+  <defs>
+    <linearGradient id="reBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F6F3EC"/>
+      <stop offset="100%" stop-color="#DDD6C9"/>
+    </linearGradient>
+    <linearGradient id="oakFloor" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#D7BD98"/>
+      <stop offset="100%" stop-color="#BA9B72"/>
+    </linearGradient>
+    <linearGradient id="tileFloor" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#EAECEF"/>
+      <stop offset="100%" stop-color="#CFD5DA"/>
+    </linearGradient>
+    <linearGradient id="terraceFloor" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#C8C3B9"/>
+      <stop offset="100%" stop-color="#A8A298"/>
+    </linearGradient>
+    <linearGradient id="wallLeft" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#E5E1D9"/>
+    </linearGradient>
+    <linearGradient id="wallRight" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#DDD7CD"/>
+      <stop offset="100%" stop-color="#C4BCB0"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="900" fill="url(#reBg)"/>
+  <!-- Architectural shadow underneath floating cutaway floorplate -->
+  <polygon points="150,532 600,320 1054,536 600,776" fill="#4E463B" opacity="0.22"/>
+
+  <!-- Slab base thickness -->
+  <polygon points="146,500 600,740 600,776 146,536" fill="#8C8378"/>
+  <polygon points="600,740 1054,500 1054,536 600,776" fill="#6F675E"/>
+
+  <!-- Main floor zones (isometric diamond split) -->
+  <!-- Living + Dining Oak Floor -->
+  <polygon points="146,500 600,284 1054,500 600,740" fill="url(#oakFloor)"/>
+  <!-- Spa Bath Tile Zone (top right) -->
+  <polygon points="600,284 826,392 678,468 456,354" fill="url(#tileFloor)"/>
+  <!-- Wraparound Terrace Stone Deck (bottom left edge) -->
+  <polygon points="146,500 410,636 530,574 266,442" fill="url(#terraceFloor)"/>
+  <line x1="266" y1="442" x2="530" y2="574" stroke="#536874" stroke-width="5" opacity="0.55"/>
+
+  <!-- Subtle oak plank lines -->
+  <g stroke="#9D7D54" stroke-opacity="0.3" stroke-width="1.2">
+    <line x1="286" y1="432" x2="680" y2="634"/>
+    <line x1="330" y1="410" x2="724" y2="612"/>
+    <line x1="374" y1="388" x2="768" y2="590"/>
+    <line x1="418" y1="366" x2="812" y2="568"/>
+  </g>
+
+  <!-- Cutaway exterior back walls -->
+  <polygon points="146,500 146,374 600,158 600,284" fill="url(#wallLeft)" stroke="#C7C0B5" stroke-width="1.5"/>
+  <polygon points="600,158 1054,374 1054,500 600,284" fill="url(#wallRight)" stroke="#B7B0A4" stroke-width="1.5"/>
+  <!-- Cutaway wall top caps (crisp obsidian architectural section cut) -->
+  <polygon points="134,368 600,146 600,162 146,378" fill="#1F2428"/>
+  <polygon points="600,146 1066,368 1054,378 600,162" fill="#2E353A"/>
+
+  <!-- Floor-to-ceiling terrace glazing on back left wall -->
+  <polygon points="222,424 388,345 388,266 222,345" fill="#B5D3DC" opacity="0.65" stroke="#30383E" stroke-width="2"/>
+  <line x1="305" y1="384" x2="305" y2="305" stroke="#30383E" stroke-width="2"/>
+
+  <!-- Interior partition walls -->
+  <polygon points="598,426 608,421 608,526 598,531" fill="#F2EFEA"/>
+  <polygon points="600,426 780,336 780,418 600,508" fill="#ECE7DF" opacity="0.92"/>
+  <polygon points="600,426 780,336 788,340 608,430" fill="#262C30"/>
+
+  <!-- Furniture: Living Salon Sectional Sofa + Rug -->
+  <polygon points="348,504 510,424 624,482 462,562" fill="#EFEAE1" opacity="0.88"/>
+  <g>
+    <!-- Sofa L-section -->
+    <polygon points="374,474 474,424 504,439 404,489" fill="#5D6B68"/>
+    <polygon points="374,474 404,489 404,518 374,503" fill="#46524F"/>
+    <polygon points="404,489 504,439 504,468 404,518" fill="#71817D"/>
+    <!-- Coffee table -->
+    <polygon points="454,504 504,479 536,495 486,520" fill="#3B2E24"/>
+    <polygon points="454,504 486,520 486,530 454,514" fill="#251C16"/>
+  </g>
+
+  <!-- Marble Chef's Kitchen Island -->
+  <g transform="translate(566,536)">
+    <polygon points="0,34 86,-8 140,19 54,61" fill="#FAFBFD" stroke="#CBD2D8" stroke-width="1"/>
+    <polygon points="0,34 54,61 54,96 0,69" fill="#3A4248"/>
+    <polygon points="54,61 140,19 140,54 54,96" fill="#262C30"/>
+    <!-- Island brass sink cue -->
+    <polygon points="62,22 92,8 106,15 76,29" fill="#9AA6B0"/>
+  </g>
+
+  <!-- Primary Bedroom King Bed (right wing) -->
+  <g transform="translate(760,446)">
+    <polygon points="0,42 96,-6 184,38 88,86" fill="#FBF9F5" stroke="#D1CBC2" stroke-width="1"/>
+    <polygon points="0,42 88,86 88,108 0,64" fill="#CEC6BA"/>
+    <polygon points="88,86 184,38 184,60 88,108" fill="#B1A99D"/>
+    <!-- Emerald throw blanket -->
+    <polygon points="50,67 146,19 184,38 88,86" fill="#0F5C4A"/>
+    <!-- Pillows -->
+    <polygon points="18,38 52,21 72,31 38,48" fill="#E6E0D7"/>
+    <polygon points="56,19 90,2 110,12 76,29" fill="#E6E0D7"/>
+  </g>
+
+  <!-- Spa Bath Freestanding Soaking Tub (top right tile zone) -->
+  <g transform="translate(612,330)">
+    <ellipse cx="64" cy="36" rx="46" ry="22" fill="#FFFFFF" stroke="#C5CDD2" stroke-width="2"/>
+    <ellipse cx="64" cy="32" rx="36" ry="15" fill="#DCECF0"/>
+  </g>
+
+  <!-- Terrace olive planters -->
+  <g>
+    <ellipse cx="268" cy="520" rx="18" ry="12" fill="#2D5A47"/>
+    <ellipse cx="262" cy="512" rx="14" ry="10" fill="#3D755C"/>
+    <ellipse cx="386" cy="580" rx="20" ry="13" fill="#2D5A47"/>
+    <ellipse cx="380" cy="570" rx="15" ry="10" fill="#3D755C"/>
+  </g>
+
+  <!-- Glass balcony rail -->
+  <polygon points="146,458 410,594 410,636 146,500" fill="#A6CBD6" opacity="0.34" stroke="#4D6670" stroke-width="2"/>
+
+  <!-- Subtle corner spec stamp -->
+  <text x="86" y="84" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700" letter-spacing="2.2" fill="#121619">CORNER PENTHOUSE · 1,640 SQ FT</text>
+  <text x="86" y="108" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="#4A5258">2 Bed · 2.5 Bath · 240 sq ft Wrap Terrace</text>
+</svg>

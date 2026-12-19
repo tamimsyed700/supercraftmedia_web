@@ -1,0 +1,231 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" role="img" aria-label="Editorial commercial product stage showcasing a luxury amber glass serum bottle, brushed aluminum hardware module, and travertine architectural plinth">
+  <defs>
+    <linearGradient id="bgWall" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ECE7DE"/>
+      <stop offset="52%" stop-color="#DFD7CA"/>
+      <stop offset="100%" stop-color="#C8BEB0"/>
+    </linearGradient>
+    <radialGradient id="sunGlow" cx="22%" cy="18%" r="72%">
+      <stop offset="0%" stop-color="#FFF9EE" stop-opacity="0.92"/>
+      <stop offset="55%" stop-color="#F7ECDC" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#C8BEB0" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="floorGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#D5CCC0"/>
+      <stop offset="100%" stop-color="#B8AEA0"/>
+    </linearGradient>
+    <linearGradient id="plinthTop" x1="0" y1="0" x2="1" y2="0.4">
+      <stop offset="0%" stop-color="#F7F3EC"/>
+      <stop offset="100%" stop-color="#E2D9CC"/>
+    </linearGradient>
+    <linearGradient id="plinthFront" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#EAE3D8"/>
+      <stop offset="100%" stop-color="#CBC0B1"/>
+    </linearGradient>
+    <linearGradient id="plinthSide" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#C9BEB0"/>
+      <stop offset="100%" stop-color="#A5998A"/>
+    </linearGradient>
+    <linearGradient id="amberBody" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#2D1408"/>
+      <stop offset="16%" stop-color="#753614"/>
+      <stop offset="34%" stop-color="#C26A2B"/>
+      <stop offset="44%" stop-color="#EA9B52"/>
+      <stop offset="60%" stop-color="#9A481B"/>
+      <stop offset="84%" stop-color="#4A200B"/>
+      <stop offset="100%" stop-color="#1E0C04"/>
+    </linearGradient>
+    <linearGradient id="amberGlassRim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFE0BA" stop-opacity="0.72"/>
+      <stop offset="50%" stop-color="#D47E3A" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#3A1808" stop-opacity="0.6"/>
+    </linearGradient>
+    <linearGradient id="pipetteCap" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0E1214"/>
+      <stop offset="32%" stop-color="#353E45"/>
+      <stop offset="55%" stop-color="#1A2024"/>
+      <stop offset="100%" stop-color="#090C0E"/>
+    </linearGradient>
+    <linearGradient id="labelPaper" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#E7E1D7"/>
+      <stop offset="48%" stop-color="#FBF9F5"/>
+      <stop offset="100%" stop-color="#DDD5C8"/>
+    </linearGradient>
+    <linearGradient id="alumTop" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F0F3F5"/>
+      <stop offset="100%" stop-color="#C6CDD2"/>
+    </linearGradient>
+    <linearGradient id="alumFront" x1="0" y1="0" x2="1" y2="0.6">
+      <stop offset="0%" stop-color="#30383E"/>
+      <stop offset="45%" stop-color="#1E2429"/>
+      <stop offset="100%" stop-color="#121619"/>
+    </linearGradient>
+    <linearGradient id="alumSide" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8A959E"/>
+      <stop offset="100%" stop-color="#535D65"/>
+    </linearGradient>
+    <linearGradient id="emeraldGlass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1D7F68" stop-opacity="0.9"/>
+      <stop offset="50%" stop-color="#0F5C4A" stop-opacity="0.86"/>
+      <stop offset="100%" stop-color="#073127" stop-opacity="0.95"/>
+    </linearGradient>
+    <linearGradient id="archPanel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F6F3EE"/>
+      <stop offset="100%" stop-color="#DCD4C7"/>
+    </linearGradient>
+    <linearGradient id="caustic" x1="0" y1="0" x2="1" y2="0.4">
+      <stop offset="0%" stop-color="#F5A65B" stop-opacity="0.6"/>
+      <stop offset="55%" stop-color="#FFD9A6" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#FFF2DC" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Studio seamless backdrop -->
+  <rect width="1200" height="900" fill="url(#bgWall)"/>
+  <rect width="1200" height="900" fill="url(#sunGlow)"/>
+  <rect y="642" width="1200" height="258" fill="url(#floorGrad)"/>
+  <line x1="0" y1="642" x2="1200" y2="642" stroke="#BDB2A3" stroke-width="2" opacity="0.6"/>
+
+  <!-- Soft architectural sunbeam stripes (window gobo shadow) -->
+  <g opacity="0.2">
+    <polygon points="0,0 260,0 820,900 440,900" fill="#FFFFFF"/>
+    <polygon points="340,0 440,0 1060,900 900,900" fill="#FFF9F0"/>
+    <polygon points="820,0 1200,0 1200,560 980,560" fill="#7D7162"/>
+  </g>
+
+  <!-- Background architectural arch slab (Real Estate cue) -->
+  <g opacity="0.96">
+    <path d="M680,150 A190,190 0 0 1 1060,150 V660 H680 Z" fill="#C4B9AA" opacity="0.35" transform="translate(-26,18)"/>
+    <path d="M690,140 A185,185 0 0 1 1060,140 V644 H690 Z" fill="url(#archPanel)" stroke="#FFFFFF" stroke-width="2"/>
+    <!-- Subtle cutaway architectural floor plan grid etched on rear slab -->
+    <g transform="translate(744,230)" stroke="#121619" stroke-opacity="0.16" fill="none" stroke-width="2">
+      <rect x="0" y="0" width="260" height="190"/>
+      <line x1="128" y1="0" x2="128" y2="112"/>
+      <line x1="0" y1="112" x2="194" y2="112"/>
+      <line x1="194" y1="112" x2="194" y2="190"/>
+      <rect x="18" y="18" width="90" height="44" fill="#0F5C4A" fill-opacity="0.1" stroke="#0F5C4A" stroke-opacity="0.32"/>
+      <rect x="148" y="20" width="92" height="58" stroke-dasharray="6 5"/>
+      <rect x="20" y="130" width="66" height="40" fill="#A65E2E" fill-opacity="0.12" stroke="#A65E2E" stroke-opacity="0.35"/>
+      <path d="M128,112 A28,28 0 0 1 156,84" stroke-width="1.5"/>
+    </g>
+    <text x="744" y="458" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="600" letter-spacing="2.2" fill="#4A5258" opacity="0.72">UNIT 14B · 1,640 SQ FT</text>
+  </g>
+
+  <!-- Ground contact shadows -->
+  <ellipse cx="470" cy="706" rx="340" ry="38" fill="#6F6356" opacity="0.28"/>
+  <ellipse cx="835" cy="726" rx="220" ry="28" fill="#5A5045" opacity="0.3"/>
+
+  <!-- Left tall travertine architectural block -->
+  <g>
+    <polygon points="150,554 452,516 572,562 270,602" fill="url(#plinthTop)"/>
+    <polygon points="150,554 270,602 270,740 150,688" fill="url(#plinthSide)"/>
+    <polygon points="270,602 572,562 572,704 270,740" fill="url(#plinthFront)"/>
+    <!-- Travertine stone veining -->
+    <g stroke="#B8AC9B" stroke-opacity="0.45" stroke-width="1.5" fill="none">
+      <path d="M270,636 Q380,620 572,600"/>
+      <path d="M270,676 Q410,664 572,640"/>
+      <path d="M270,708 Q360,694 520,680"/>
+      <path d="M150,608 Q210,630 270,654"/>
+    </g>
+  </g>
+
+  <!-- Low stepped slab right (supporting B2B hardware unit) -->
+  <g>
+    <polygon points="562,640 946,596 1052,638 668,684" fill="url(#plinthTop)"/>
+    <polygon points="562,640 668,684 668,756 562,708" fill="url(#plinthSide)"/>
+    <polygon points="668,684 1052,638 1052,714 668,756" fill="url(#plinthFront)"/>
+  </g>
+
+  <!-- Emerald glass architectural monolith behind bottle -->
+  <g opacity="0.9">
+    <polygon points="212,248 292,238 292,542 212,554" fill="url(#emeraldGlass)"/>
+    <polygon points="292,238 320,248 320,550 292,542" fill="#07342A" opacity="0.88"/>
+    <line x1="226" y1="262" x2="226" y2="534" stroke="#8CE0CB" stroke-opacity="0.35" stroke-width="3"/>
+  </g>
+
+  <!-- Warm caustic refraction from serum bottle onto travertine -->
+  <polygon points="440,546 572,562 628,608 426,584" fill="url(#caustic)"/>
+  <ellipse cx="420" cy="566" rx="94" ry="18" fill="#5B2D10" opacity="0.34"/>
+
+  <!-- Hero D2C Product: Sculpted Amber Glass Botanical Serum Bottle -->
+  <g transform="translate(302,162)">
+    <!-- Rubber dropper bulb -->
+    <path d="M90,34 C90,10 130,10 130,34 L132,74 L88,74 Z" fill="url(#pipetteCap)"/>
+    <!-- Ribbed collar -->
+    <rect x="78" y="72" width="64" height="32" rx="4" fill="url(#pipetteCap)"/>
+    <g stroke="#4B555E" stroke-width="1.5" opacity="0.65">
+      <line x1="86" y1="75" x2="86" y2="101"/>
+      <line x1="94" y1="75" x2="94" y2="101"/>
+      <line x1="102" y1="75" x2="102" y2="101"/>
+      <line x1="110" y1="75" x2="110" y2="101"/>
+      <line x1="118" y1="75" x2="118" y2="101"/>
+      <line x1="126" y1="75" x2="126" y2="101"/>
+      <line x1="134" y1="75" x2="134" y2="101"/>
+    </g>
+    <!-- Glass neck -->
+    <rect x="85" y="104" width="50" height="26" fill="#4A210B"/>
+    <rect x="92" y="104" width="12" height="26" fill="#E3954E" opacity="0.45"/>
+    <!-- Rounded glass shoulders + cylindrical body -->
+    <path d="M85,130 C52,140 30,164 30,204 L30,378 C30,398 58,412 110,412 C162,412 190,398 190,378 L190,204 C190,164 168,140 135,130 Z" fill="url(#amberBody)"/>
+    <!-- Heavy glass base refraction -->
+    <path d="M30,354 C30,374 62,386 110,386 C158,386 190,374 190,354 L190,378 C190,398 162,412 110,412 C58,412 30,398 30,378 Z" fill="url(#amberGlassRim)" opacity="0.8"/>
+    <ellipse cx="110" cy="392" rx="60" ry="9" fill="#FFCE8F" opacity="0.35"/>
+    <!-- Inner pipette silhouette -->
+    <rect x="107" y="128" width="6" height="224" fill="#FFD39B" opacity="0.26"/>
+    <!-- Studio specular light strip left -->
+    <path d="M52,174 C44,190 42,208 42,226 L42,356 C42,366 49,374 58,376 L58,214 C58,196 60,180 68,166 Z" fill="#FFE6C5" opacity="0.62"/>
+    <rect x="166" y="186" width="9" height="170" rx="4.5" fill="#F29F58" opacity="0.38"/>
+
+    <!-- Minimal tactile editorial paper label -->
+    <rect x="44" y="218" width="132" height="122" rx="3" fill="url(#labelPaper)"/>
+    <rect x="44" y="218" width="132" height="122" rx="3" fill="none" stroke="#C7BEB0" stroke-width="1"/>
+    <text x="110" y="248" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="2.8" fill="#121619">SOLENNE</text>
+    <line x1="66" y1="258" x2="154" y2="258" stroke="#121619" stroke-opacity="0.25" stroke-width="1"/>
+    <text x="110" y="282" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="600" fill="#121619">Botanical</text>
+    <text x="110" y="300" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#4A5258">Vitamin C Serum</text>
+    <text x="110" y="324" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9.5" font-weight="600" letter-spacing="1.6" fill="#8F4D21">30 ML / 1.0 FL OZ</text>
+  </g>
+
+  <!-- Foreground B2B Industrial Hardware Module (right plinth) -->
+  <g transform="translate(650,432)">
+    <!-- Soft contact shadow -->
+    <polygon points="10,192 222,162 328,196 106,232" fill="#2B241E" opacity="0.28"/>
+    <!-- Left machined side -->
+    <polygon points="24,80 120,114 120,214 24,174" fill="url(#alumSide)"/>
+    <!-- Chamfered brushed aluminum top -->
+    <polygon points="24,80 206,56 300,86 120,114" fill="url(#alumTop)" stroke="#FFFFFF" stroke-opacity="0.6" stroke-width="1.5"/>
+    <!-- Anodized slate front face -->
+    <polygon points="120,114 300,86 300,184 120,214" fill="url(#alumFront)"/>
+    <!-- Precision machined bezel & status strip -->
+    <polygon points="134,126 286,102 286,170 134,196" fill="#14191D" stroke="#4F5A62" stroke-width="1.5"/>
+    <!-- Heat-sink fins on top plate -->
+    <g stroke="#8E98A1" stroke-width="2" stroke-linecap="round">
+      <line x1="76" y1="84" x2="188" y2="69"/>
+      <line x1="94" y1="90" x2="206" y2="75"/>
+      <line x1="112" y1="96" x2="224" y2="81"/>
+      <line x1="130" y1="102" x2="242" y2="87"/>
+    </g>
+    <!-- Front I/O vents & precision ports -->
+    <g fill="#2C353C">
+      <rect x="148" y="138" width="6" height="40" rx="2" transform="skewY(-9)"/>
+      <rect x="160" y="138" width="6" height="40" rx="2" transform="skewY(-9)"/>
+      <rect x="172" y="138" width="6" height="40" rx="2" transform="skewY(-9)"/>
+      <rect x="184" y="138" width="6" height="40" rx="2" transform="skewY(-9)"/>
+    </g>
+    <circle cx="232" cy="144" r="14" fill="#0B0E11" stroke="#6E7982" stroke-width="2"/>
+    <circle cx="232" cy="144" r="7" fill="#0F5C4A"/>
+    <circle cx="268" cy="138" r="5" fill="#23B28E"/>
+    <rect x="44" y="120" width="54" height="32" rx="3" fill="#242B30" transform="skewY(19)"/>
+    <circle cx="52" cy="110" r="2.5" fill="#C9D0D5"/>
+    <circle cx="96" cy="126" r="2.5" fill="#C9D0D5"/>
+  </g>
+
+  <!-- Subtle architectural leaf shadow silhouette (top left) -->
+  <g fill="#5B5042" opacity="0.14">
+    <path d="M-20,90 C90,70 155,130 166,220 C85,180 28,155 -20,175 Z"/>
+    <path d="M-10,210 C80,210 130,270 136,345 C65,305 18,280 -10,285 Z"/>
+  </g>
+
+  <!-- Fine edge vignette for editorial depth -->
+  <rect x="1" y="1" width="1198" height="898" fill="none" stroke="#121619" stroke-opacity="0.06" stroke-width="2"/>
+</svg>

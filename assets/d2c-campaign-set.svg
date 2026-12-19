@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" role="img" aria-label="Coordinated D2C luxury skincare campaign set featuring a serum bottle, matte cream jar, and frosted glass mist arranged on warm travertine slabs">
+  <defs>
+    <linearGradient id="d2cBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F5EFE6"/>
+      <stop offset="100%" stop-color="#DACFBE"/>
+    </linearGradient>
+    <linearGradient id="d2cAmber" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#351708"/>
+      <stop offset="35%" stop-color="#D4762F"/>
+      <stop offset="50%" stop-color="#F2B066"/>
+      <stop offset="85%" stop-color="#4A210B"/>
+    </linearGradient>
+    <linearGradient id="creamJar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#D7D0C5"/>
+      <stop offset="40%" stop-color="#FBF8F3"/>
+      <stop offset="100%" stop-color="#C5BCAE"/>
+    </linearGradient>
+    <linearGradient id="mistBottle" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0D3A30"/>
+      <stop offset="38%" stop-color="#1E7B65"/>
+      <stop offset="54%" stop-color="#3DA088"/>
+      <stop offset="100%" stop-color="#0A2A22"/>
+    </linearGradient>
+    <linearGradient id="slabTop" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FBF8F3"/>
+      <stop offset="100%" stop-color="#E3D9CB"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="900" fill="url(#d2cBg)"/>
+  <polygon points="0,636 1200,636 1200,900 0,900" fill="#CFC4B3"/>
+  <polygon points="100,0 380,0 820,900 440,900" fill="#FFFFFF" opacity="0.26"/>
+
+  <!-- Architectural backdrop circle -->
+  <circle cx="600" cy="400" r="290" fill="#EFE7DB" stroke="#FFFFFF" stroke-width="2"/>
+
+  <!-- Contact shadows & plinths -->
+  <ellipse cx="600" cy="706" rx="430" ry="44" fill="#6F6253" opacity="0.22"/>
+  <rect x="200" y="616" width="800" height="84" rx="4" fill="#DED3C3"/>
+  <polygon points="200,616 250,584 950,584 1000,616" fill="url(#slabTop)"/>
+  <rect x="444" y="534" width="312" height="72" rx="3" fill="#EAE2D6"/>
+  <polygon points="444,534 480,508 720,508 756,534" fill="#FAF6F0"/>
+
+  <!-- Left SKU: Frosted emerald glass hydrating mist -->
+  <g transform="translate(274,254)">
+    <ellipse cx="70" cy="348" rx="64" ry="12" fill="#4E453B" opacity="0.28"/>
+    <rect x="48" y="42" width="44" height="58" rx="4" fill="#171C1F"/>
+    <rect x="44" y="96" width="52" height="16" rx="2" fill="#2B343A"/>
+    <rect x="14" y="112" width="112" height="236" rx="18" fill="url(#mistBottle)"/>
+    <rect x="26" y="126" width="14" height="206" rx="7" fill="#B6EFE0" opacity="0.32"/>
+    <rect x="26" y="176" width="88" height="106" rx="2" fill="#F8F5EF"/>
+    <text x="70" y="210" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="700" letter-spacing="2.2" fill="#121619">SOLENNE</text>
+    <text x="70" y="236" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="600" fill="#0F5C4A">Cloud Mist</text>
+    <text x="70" y="258" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9" fill="#5A6368">100 ML</text>
+  </g>
+
+  <!-- Center Hero SKU: Amber Serum Bottle -->
+  <g transform="translate(490,150)">
+    <ellipse cx="110" cy="378" rx="72" ry="13" fill="#49230D" opacity="0.3"/>
+    <path d="M90,34 C90,10 130,10 130,34 L132,74 L88,74 Z" fill="#14191D"/>
+    <rect x="78" y="72" width="64" height="28" rx="4" fill="#1F262B"/>
+    <rect x="85" y="100" width="50" height="22" fill="#4D220B"/>
+    <path d="M85,122 C56,132 36,154 36,190 L36,348 C36,368 62,380 110,380 C158,380 184,368 184,348 L184,190 C184,154 164,132 135,122 Z" fill="url(#d2cAmber)"/>
+    <rect x="50" y="176" width="14" height="162" rx="7" fill="#FFE7C4" opacity="0.58"/>
+    <rect x="50" y="206" width="120" height="110" rx="2" fill="#FBF9F5"/>
+    <text x="110" y="236" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="2.4" fill="#121619">SOLENNE</text>
+    <text x="110" y="264" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="600" fill="#121619">Vitamin C Serum</text>
+    <text x="110" y="288" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9.5" font-weight="600" letter-spacing="1.4" fill="#8F4D21">30 ML</text>
+  </g>
+
+  <!-- Right SKU: Matte ceramic night cream jar -->
+  <g transform="translate(766,424)">
+    <ellipse cx="90" cy="176" rx="82" ry="14" fill="#4E453B" opacity="0.28"/>
+    <rect x="10" y="64" width="160" height="110" rx="16" fill="url(#creamJar)" stroke="#C7BFB2" stroke-width="1"/>
+    <rect x="6" y="24" width="168" height="44" rx="8" fill="#171C20"/>
+    <rect x="18" y="34" width="34" height="24" rx="4" fill="#323A40" opacity="0.45"/>
+    <rect x="28" y="96" width="124" height="48" fill="none" stroke="#121619" stroke-opacity="0.18" stroke-width="1"/>
+    <text x="90" y="118" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="700" letter-spacing="2" fill="#121619">RECOVERY CREAM</text>
+    <text x="90" y="135" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9" fill="#5A6368">50 ML / 1.7 FL OZ</text>
+  </g>
+</svg>
