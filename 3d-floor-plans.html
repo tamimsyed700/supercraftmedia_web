@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3D Floor Plan Rendering for Rental Listings | Supercraft Media</title>
+  <meta name="description" content="Turn flat 2D portal floor plans into photorealistic 3D renders and interactive dollhouses in 48 hours. Starting at $99 one-time—no monthly subscriptions.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://supercraftmedia.com/3d-floor-plans.html">
+  <meta name="theme-color" content="#FAF9F6">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="3D Floor Plans That Lease Units Faster | Supercraft Media">
+  <meta property="og:description" content="Replace flat black-and-white listing floor plans with sunlit 3D cutaway renders &amp; interactive dollhouses. One-time pricing from $99.">
+  <meta property="og:url" content="https://supercraftmedia.com/3d-floor-plans.html">
+  <meta property="og:image" content="https://supercraftmedia.com/assets/floorplans/hero-3d-cutaway-1200w.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="3D Floor Plans That Lease Units Faster | Supercraft Media">
+  <meta name="twitter:description" content="Turn flat 2D floor plans into portal-ready 3D renders &amp; interactive dollhouses in 48 hours. Starting at $99.">
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23121619'/%3E%3Cpath d='M8 11.5L16 7l8 4.5v9L16 25l-8-4.5v-9z' fill='none' stroke='%23FAF9F6' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M16 16l8-4.5M16 16v9M16 16l-8-4.5' fill='none' stroke='%2333B391' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "3D Floor Plan Rendering & Interactive Dollhouses",
+    "provider": {
+      "@type": "ProfessionalService",
+      "name": "Supercraft Media",
+      "url": "https://supercraftmedia.com",
+      "email": "hello@supercraftmedia.com"
+    },
+    "areaServed": "Worldwide",
+    "offers": [
+      { "@type": "Offer", "name": "Starter 3D Render", "price": "99", "priceCurrency": "USD" },
+      { "@type": "Offer", "name": "Portal-Ready Interactive Pack", "price": "189", "priceCurrency": "USD" },
+      { "@type": "Offer", "name": "Portfolio & Landlord Pack (per unit, 3+ units)", "price": "149", "priceCurrency": "USD" }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #faf9f6;
+      --surface: #ffffff;
+      --surface-muted: #f1efea;
+      --surface-sand: #e7e2d8;
+      --ink: #121619;
+      --text: #14181b;
+      --text-secondary: #434b52;
+      --text-muted: #566068;
+      --accent: #0f5c4a;
+      --accent-hover: #0a4436;
+      --accent-soft: #e6f2ee;
+      --copper: #8f4d21;
+      --copper-soft: #f7ece3;
+      --border-subtle: #d6d2c9;
+      --border-ui: #5e676e;
+      --error: #b3261e;
+      --error-bg: #fdf1f0;
+      --success: #14532d;
+      --success-bg: #edf7f1;
+      --radius-sm: 0.375rem;
+      --radius-md: 0.625rem;
+      --radius-lg: 0.875rem;
+      --shadow-sm: 0 1px 2px rgb(18 22 25 / 0.06), 0 4px 12px rgb(18 22 25 / 0.04);
+      --shadow-md: 0 6px 24px rgb(18 22 25 / 0.09);
+      --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --container-max: 76rem;
+      --header-h: 4.5rem;
+      --space-section: clamp(3.25rem, 5.5vw, 5.25rem);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--header-h) + 1rem);
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      -webkit-text-size-adjust: 100%;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+
+    body {
+      margin: 0;
+      line-height: 1.55;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: clip;
+    }
+
+    img, svg { display: block; max-inline-size: 100%; }
+    img { block-size: auto; }
+    h1, h2, h3 { margin: 0; color: var(--ink); line-height: 1.14; letter-spacing: -0.025em; text-wrap: balance; }
+    h1 { font-size: clamp(2.05rem, 1.35rem + 2.6vw, 3.35rem); font-weight: 700; letter-spacing: -0.032em; }
+    h2 { font-size: clamp(1.65rem, 1.25rem + 1.4vw, 2.35rem); font-weight: 700; }
+    h3 { font-size: clamp(1.1875rem, 1.08rem + 0.4vw, 1.375rem); font-weight: 700; line-height: 1.24; }
+    p { margin: 0; text-wrap: pretty; }
+    a { color: inherit; }
+    button, input, textarea { font: inherit; color: inherit; }
+
+    :where(a:any-link, button, input, textarea, summary, [tabindex="0"]):focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+    }
+    .on-dark :where(a:any-link, button):focus-visible { outline-color: #6ee7c8; }
+
+    .visually-hidden:where(:not(:focus-within, :active)) {
+      position: absolute !important;
+      clip-path: inset(50%) !important;
+      overflow: hidden !important;
+      width: 1px !important;
+      height: 1px !important;
+      margin: -1px !important;
+      padding: 0 !important;
+      border: 0 !important;
+      white-space: nowrap !important;
+    }
+
+    .skip-link:focus-visible {
+      position: fixed;
+      inset-block-start: 0.75rem;
+      inset-inline-start: 0.75rem;
+      z-index: 1000;
+      padding: 0.75rem 1.25rem;
+      border-radius: var(--radius-sm);
+      background: var(--ink);
+      color: #ffffff;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-inline-size: var(--container-max);
+      margin-inline: auto;
+      padding-inline: clamp(1rem, 3.5vw, 2rem);
+    }
+
+    .section { padding-block: var(--space-section); }
+    .section-muted { background: var(--surface-muted); border-block: 1px solid var(--border-subtle); }
+    .section-dark { background: var(--ink); color: #f4f3ef; }
+    .section-dark h2, .section-dark h3 { color: #ffffff; }
+    .cv-auto { content-visibility: auto; contain-intrinsic-block-size: auto 44rem; }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--copper);
+    }
+    .eyebrow::before { content: ""; inline-size: 1.5rem; block-size: 2px; background: currentColor; }
+
+    .section-head {
+      max-inline-size: 48rem;
+      margin-block-end: clamp(1.75rem, 3.5vw, 2.75rem);
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    .section-lead {
+      font-size: clamp(1rem, 0.96rem + 0.25vw, 1.125rem);
+      color: var(--text-secondary);
+      max-inline-size: 62ch;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      min-block-size: 3rem;
+      padding: 0.75rem 1.375rem;
+      border: 2px solid transparent;
+      border-radius: var(--radius-sm);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      line-height: 1.2;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+    }
+    .btn-primary { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+    .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+    .btn-secondary { background: var(--surface); color: var(--ink); border-color: var(--border-ui); }
+    .btn-secondary:hover { background: var(--surface-muted); border-color: var(--ink); }
+    .btn-dark { background: var(--ink); color: #ffffff; border-color: var(--ink); }
+    .btn-dark:hover { background: #273036; border-color: #273036; }
+    .btn-sm { min-block-size: 2.625rem; padding: 0.5rem 1.0625rem; font-size: 0.875rem; }
+    .btn:disabled { opacity: 0.7; cursor: wait; }
+
+    /* Identical Sticky Header */
+    .site-header {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 100;
+      background: rgb(250 249 246 / 0.94);
+      border-block-end: 1px solid var(--border-subtle);
+      backdrop-filter: blur(10px);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-block-size: var(--header-h);
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.625rem;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 1.0625rem;
+      letter-spacing: -0.02em;
+      flex-shrink: 0;
+    }
+    .brand svg { inline-size: 2rem; block-size: 2rem; flex-shrink: 0; }
+    .primary-nav { display: none; }
+    .primary-nav ul { display: flex; align-items: center; gap: clamp(1.25rem, 2.5vw, 2.25rem); list-style: none; margin: 0; padding: 0; }
+    .primary-nav a {
+      display: inline-flex;
+      align-items: center;
+      min-block-size: 2.75rem;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      text-decoration: none;
+    }
+    .primary-nav a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 0.3em; }
+    .primary-nav a[aria-current="page"] { color: var(--accent); font-weight: 700; text-decoration: underline; text-underline-thickness: 2px; text-underline-offset: 0.35em; }
+    .header-actions { display: flex; align-items: center; gap: 0.625rem; }
+    .header-cta { display: none; }
+    .menu-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-inline-size: 2.75rem;
+      min-block-size: 2.75rem;
+      padding: 0.5rem;
+      border: 1.5px solid var(--border-ui);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      cursor: pointer;
+    }
+    @media (min-width: 48rem) {
+      .primary-nav { display: block; }
+      .header-cta { display: inline-flex; }
+      .menu-toggle { display: none; }
+    }
+
+    dialog.mobile-nav {
+      margin: 0 0 0 auto;
+      inline-size: min(20rem, 88vw);
+      block-size: 100dvh;
+      max-block-size: 100dvh;
+      padding: 1.25rem 1.5rem 2rem;
+      border: 0;
+      border-inline-start: 1px solid var(--border-subtle);
+      background: var(--bg);
+      color: var(--ink);
+      box-shadow: var(--shadow-md);
+    }
+    dialog.mobile-nav::backdrop { background: rgb(18 22 25 / 0.48); }
+    .mobile-nav-head { display: flex; align-items: center; justify-content: space-between; padding-block-end: 1rem; border-block-end: 1px solid var(--border-subtle); }
+    .mobile-nav-close { min-inline-size: 2.75rem; min-block-size: 2.75rem; display: inline-flex; align-items: center; justify-content: center; border: 1.5px solid var(--border-ui); border-radius: var(--radius-sm); background: var(--surface); cursor: pointer; }
+    .mobile-nav ul { list-style: none; margin: 1.25rem 0 1.5rem; padding: 0; display: grid; gap: 0.25rem; }
+    .mobile-nav li a { display: flex; align-items: center; min-block-size: 3rem; font-size: 1.0625rem; font-weight: 600; text-decoration: none; border-block-end: 1px solid var(--surface-sand); }
+
+    /* Hero */
+    .hero { padding-block: clamp(2rem, 4vw, 3.75rem) clamp(2.5rem, 4.5vw, 4rem); border-block-end: 1px solid var(--border-subtle); }
+    .hero-grid { display: grid; gap: clamp(2rem, 4vw, 3.25rem); align-items: center; }
+    @media (min-width: 58rem) { .hero-grid { grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr); } }
+    .hero-copy { display: grid; gap: 1.2rem; align-content: start; }
+    .hero-subhead { font-size: clamp(1.03rem, 0.98rem + 0.3vw, 1.16rem); color: var(--text-secondary); max-inline-size: 54ch; }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 0.75rem; padding-block-start: 0.2rem; }
+    .trust-strip {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem;
+      padding: 0.65rem 0 0; margin: 0.25rem 0 0;
+      border-block-start: 1px solid var(--border-subtle);
+      font-size: 0.875rem; font-weight: 600; color: var(--text-secondary); list-style: none;
+    }
+    .trust-sep { color: var(--copper); font-weight: 700; }
+
+    .hero-media { margin: 0; display: grid; gap: 0.625rem; }
+    .asset-frame {
+      inline-size: 100%; aspect-ratio: 4 / 3; overflow: hidden;
+      border-radius: var(--radius-lg); border: 1px solid var(--border-subtle);
+      background: #f4f1ea; box-shadow: var(--shadow-md);
+    }
+    .asset-frame img { inline-size: 100%; block-size: 100%; object-fit: cover; }
+    .hero-caption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 1rem; font-size: 0.8125rem; color: var(--text-muted); }
+    .hero-caption strong { color: var(--ink); }
+
+    /* Vacancy Economics Strip */
+    .impact-strip { display: grid; gap: 1rem; }
+    @media (min-width: 48rem) { .impact-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    .impact-card {
+      padding: 1.5rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      background: var(--surface);
+      box-shadow: var(--shadow-sm);
+      display: grid; gap: 0.4rem; align-content: start;
+    }
+    .impact-num { font-size: clamp(1.75rem, 1.5rem + 1vw, 2.35rem); font-weight: 800; color: var(--accent); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; line-height: 1.1; }
+    .impact-card strong { font-size: 1rem; color: var(--ink); }
+    .impact-card p { font-size: 0.9375rem; color: var(--text-secondary); }
+
+    /* Interactive 3D Dollhouse Facade + Active Stage */
+    .dollhouse-facade {
+      position: relative;
+      inline-size: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border-ui);
+      background: #f4f1ea;
+      box-shadow: var(--shadow-md);
+    }
+    .dollhouse-facade img { inline-size: 100%; block-size: 100%; object-fit: cover; }
+    .facade-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding: clamp(1.25rem, 3vw, 2rem);
+      background: linear-gradient(to top, rgb(18 22 25 / 0.78) 0%, rgb(18 22 25 / 0.2) 48%, transparent 100%);
+    }
+    .facade-overlay .btn { box-shadow: 0 8px 24px rgb(18 22 25 / 0.4); }
+    .facade-hint { margin-block-start: 0.5rem; font-size: 0.875rem; font-weight: 500; color: #f4f3ef; text-align: center; }
+
+    .dollhouse-root { display: grid; gap: 0.875rem; }
+    .dollhouse-viewport {
+      position: relative;
+      inline-size: 100%;
+      aspect-ratio: 16 / 9;
+      min-block-size: 20rem;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border-ui);
+      background: #f1eee7;
+      box-shadow: var(--shadow-md);
+      touch-action: none;
+    }
+    .dollhouse-labels { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+    .dollhouse-label {
+      position: absolute;
+      inset-block-start: 0;
+      inset-inline-start: 0;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid rgb(255 255 255 / 0.75);
+      background: rgb(18 22 25 / 0.86);
+      color: #ffffff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgb(0 0 0 / 0.28);
+      transition: background-color 0.14s ease;
+    }
+    .dollhouse-label:hover { background: var(--accent); }
+    .dollhouse-hint {
+      position: absolute;
+      inset-block-end: 0.75rem;
+      inset-inline-start: 50%;
+      transform: translateX(-50%);
+      padding: 0.32rem 0.75rem;
+      border-radius: 999px;
+      background: rgb(18 22 25 / 0.76);
+      color: #f4f3ef;
+      font-size: 0.75rem;
+      font-weight: 600;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+    .dollhouse-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.625rem 1.25rem;
+      padding: 0.875rem 1rem;
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+    }
+    .chip-group { display: flex; flex-wrap: wrap; gap: 0.375rem; align-items: center; }
+    .chip-group-label { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); margin-inline-end: 0.2rem; }
+    .chip-btn {
+      min-block-size: 2.375rem;
+      padding: 0.375rem 0.75rem;
+      border: 1.5px solid var(--border-ui);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chip-btn[aria-pressed="true"] { background: var(--ink); color: #ffffff; border-color: var(--ink); }
+    .explorer-spec {
+      padding: 0.95rem 1.15rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--surface);
+      display: grid; gap: 0.25rem;
+    }
+    .explorer-spec-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.5rem; }
+    .explorer-spec-head strong { color: var(--ink); font-size: 0.95rem; }
+    .explorer-spec-meta { color: var(--accent); font-size: 0.8125rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .explorer-spec p { font-size: 0.875rem; color: var(--text-secondary); }
+    .webgl-fallback { padding: 2rem; border-radius: var(--radius-md); border: 1.5px solid var(--border-ui); background: var(--surface); text-align: center; display: grid; gap: 0.5rem; }
+
+    /* Before/After Slider (pixel-exact 2D CAD ↔ 3D Render) */
+    .compare-stage {
+      --split: 50%;
+      position: relative;
+      inline-size: 100%;
+      max-inline-size: 62rem;
+      margin-inline: auto;
+      aspect-ratio: 4 / 3;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border-ui);
+      background: #ffffff;
+      box-shadow: var(--shadow-md);
+      contain: layout style paint;
+      user-select: none;
+    }
+    .compare-layer { position: absolute; inset: 0; }
+    .compare-layer img { inline-size: 100%; block-size: 100%; object-fit: cover; pointer-events: none; }
+    .compare-after { clip-path: inset(0 0 0 var(--split)); }
+    .compare-label {
+      position: absolute; inset-block-start: 1rem; z-index: 3;
+      padding: 0.375rem 0.75rem; border-radius: var(--radius-sm);
+      font-size: 0.8125rem; font-weight: 700; pointer-events: none;
+      background: rgb(18 22 25 / 0.88); color: #ffffff;
+      border: 1px solid rgb(255 255 255 / 0.25);
+    }
+    .compare-label-before { inset-inline-start: 1rem; }
+    .compare-label-after { inset-inline-end: 1rem; background: rgb(15 92 74 / 0.94); }
+    .compare-divider {
+      position: absolute; inset-block: 0; inset-inline-start: var(--split);
+      z-index: 4; inline-size: 3px; margin-inline-start: -1.5px;
+      background: #ffffff; box-shadow: 0 0 0 1px rgb(18 22 25 / 0.6); pointer-events: none;
+    }
+    .compare-handle {
+      position: absolute; inset-block-start: 50%; inset-inline-start: 50%;
+      transform: translate(-50%, -50%);
+      inline-size: 3rem; block-size: 3rem; border-radius: 50%;
+      background: #ffffff; color: var(--ink); border: 2.5px solid var(--ink);
+      box-shadow: 0 4px 16px rgb(18 22 25 / 0.4);
+      display: grid; place-items: center;
+    }
+    .compare-range { position: absolute; inset: 0; z-index: 5; inline-size: 100%; block-size: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+    .compare-stage:has(.compare-range:focus-visible) { outline: 3px solid var(--accent); outline-offset: 4px; }
+    .compare-helper {
+      max-inline-size: 62rem; margin: 0.875rem auto 0;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 0.75rem; font-size: 0.875rem; color: var(--text-muted);
+    }
+
+    /* Segmented Floor Plan Switcher (matches index.html polished tabs) */
+    .compare-tabs-wrap {
+      max-inline-size: 62rem;
+      margin: 0 auto 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1.25rem;
+    }
+    .tablist {
+      display: inline-flex;
+      align-items: stretch;
+      gap: 0.375rem;
+      max-inline-size: 100%;
+      overflow-x: auto;
+      padding: 0.375rem;
+      border-radius: 0.75rem;
+      background: #ece8e0;
+      border: 1px solid #cbc5b9;
+      box-shadow: inset 0 1px 2px rgb(18 22 25 / 0.06);
+      scroll-snap-type: inline proximity;
+    }
+    .tab-btn {
+      position: relative;
+      flex: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      min-block-size: 2.875rem;
+      padding: 0.55rem 1.05rem;
+      border: 1.5px solid transparent;
+      border-radius: 0.5rem;
+      background: transparent;
+      color: #363e45;
+      font-size: 0.9rem;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      scroll-snap-align: start;
+      transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .tab-btn:hover:not([aria-selected="true"]) { background: rgb(255 255 255 / 0.62); color: var(--ink); }
+    .tab-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+    .tab-btn[aria-selected="true"] {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--accent);
+      box-shadow: 0 2px 8px rgb(18 22 25 / 0.1), 0 1px 2px rgb(18 22 25 / 0.05);
+    }
+    .tab-btn[aria-selected="true"]::after {
+      content: "";
+      position: absolute;
+      inset-block-end: 0;
+      inset-inline: 0.75rem;
+      border-block-end: 3px solid var(--accent);
+    }
+    .tab-pill {
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      background: rgb(18 22 25 / 0.08);
+      color: #363e45;
+      font-size: 0.75rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+    .tab-btn[aria-selected="true"] .tab-pill { background: var(--accent-soft); color: #0c4d3d; }
+    .compare-spec-bar {
+      max-inline-size: 62rem;
+      margin: 0.875rem auto 0;
+      padding: 0.85rem 1.1rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--surface-muted);
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+    }
+    .compare-spec-bar strong { color: var(--ink); }
+
+    /* Attractive One-Time Pricing Grid */
+    .pricing-grid { display: grid; gap: 1.25rem; align-items: stretch; }
+    @media (min-width: 54rem) { .pricing-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    .price-card {
+      position: relative;
+      display: flex; flex-direction: column; gap: 1.15rem;
+      padding: clamp(1.5rem, 2.8vw, 2rem);
+      border-radius: var(--radius-lg);
+      border: 1.5px solid var(--border-subtle);
+      background: var(--surface);
+      box-shadow: var(--shadow-sm);
+    }
+    .price-card.featured {
+      border: 2.5px solid var(--accent);
+      box-shadow: var(--shadow-md);
+      background: var(--surface);
+    }
+    .price-badge {
+      align-self: flex-start;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .price-badge-neutral { background: var(--copper-soft); color: var(--copper); }
+    .price-amount-row { display: flex; align-items: baseline; gap: 0.45rem; }
+    .price-amount { font-size: clamp(2.25rem, 1.9rem + 1.2vw, 3rem); font-weight: 800; color: var(--ink); letter-spacing: -0.04em; line-height: 1; font-variant-numeric: tabular-nums; }
+    .price-term { font-size: 0.875rem; font-weight: 600; color: var(--text-muted); }
+    .price-anchor { font-size: 0.875rem; font-weight: 600; color: var(--copper); }
+    .price-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.625rem; font-size: 0.9375rem; color: var(--text-secondary); flex: 1; }
+    .price-list li { display: flex; align-items: flex-start; gap: 0.5rem; }
+    .price-list svg { flex-shrink: 0; margin-block-start: 0.15rem; color: var(--accent); }
+    .pricing-footnote { margin-block-start: 1.5rem; font-size: 0.9rem; color: var(--text-secondary); text-align: center; }
+
+    /* Process + Native Exclusive FAQ Accordion */
+    .process-grid { display: grid; gap: 1.25rem; list-style: none; margin: 0 0 2.5rem; padding: 0; }
+    @media (min-width: 48rem) { .process-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    .process-item { padding: 1.25rem; border-radius: var(--radius-md); background: #1b2227; border: 1px solid #354048; display: grid; gap: 0.35rem; }
+    .process-num { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; color: #f3b888; }
+    .process-item strong { font-size: 1rem; color: #ffffff; }
+    .process-item span { font-size: 0.9rem; color: #c9d2d8; }
+
+    .faq-list { display: grid; gap: 0.625rem; max-inline-size: 52rem; }
+    .faq-item { border: 1px solid #354048; border-radius: var(--radius-sm); background: #181e22; padding: 0.25rem 1.15rem; }
+    .faq-item summary {
+      padding-block: 0.95rem;
+      font-size: 1rem; font-weight: 700; color: #ffffff; cursor: pointer;
+    }
+    .faq-item p { padding-block-end: 1rem; font-size: 0.9375rem; color: #d2dae0; }
+
+    /* Order / Brief Form */
+    .form-layout { display: grid; gap: clamp(2rem, 4vw, 3.25rem); align-items: start; }
+    @media (min-width: 56rem) { .form-layout { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); } }
+    .form-pitch { display: grid; gap: 1.15rem; }
+    .guarantee-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.75rem; }
+    .guarantee-list li { display: flex; gap: 0.625rem; align-items: flex-start; font-size: 0.95rem; color: var(--text-secondary); }
+    .guarantee-list svg { flex-shrink: 0; margin-block-start: 0.15rem; color: var(--accent); }
+    .sla-note { padding: 0.95rem 1.125rem; border-inline-start: 4px solid var(--copper); background: var(--copper-soft); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; font-size: 0.9rem; color: var(--ink); }
+
+    .form-card { padding: clamp(1.5rem, 3vw, 2.25rem); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); background: var(--surface); box-shadow: var(--shadow-md); }
+    .lead-form { display: grid; gap: 1.3rem; }
+    .lead-form[hidden] { display: none; }
+    .field { display: grid; gap: 0.35rem; }
+    .field label, .field legend { font-size: 0.9375rem; font-weight: 700; color: var(--ink); padding: 0; }
+    .field fieldset { margin: 0; padding: 0; border: 0; display: grid; gap: 0.5rem; }
+    .hint { font-size: 0.8125rem; color: var(--text-muted); }
+    .field input[type="email"], .field input[type="url"] {
+      inline-size: 100%; min-block-size: 3.125rem; padding: 0.75rem 0.95rem;
+      border: 1.5px solid var(--border-ui); border-radius: var(--radius-sm);
+      background: var(--surface); font-size: max(1rem, 1em); color: var(--ink);
+    }
+    .field input::placeholder { color: #6b747c; }
+    .field input:is(:user-invalid, .user-invalid-fallback) { border-color: var(--error); background: var(--error-bg); }
+    .field input:is(:user-valid, .user-valid-fallback) { border-color: var(--success); }
+    .error-msg { display: none; align-items: flex-start; gap: 0.375rem; font-size: 0.875rem; font-weight: 600; color: var(--error); }
+    .field input:is(:user-invalid, .user-invalid-fallback) + .error-msg { display: flex; }
+    .fieldset-error { display: none; }
+    fieldset:has(input:is(:user-invalid, .user-invalid-fallback)) .fieldset-error { display: flex; }
+    .pkg-grid { display: grid; gap: 0.5rem; }
+    .radio-option {
+      display: flex; align-items: center; gap: 0.625rem; min-block-size: 3.125rem;
+      padding: 0.65rem 0.9rem; border: 1.5px solid var(--border-ui);
+      border-radius: var(--radius-sm); background: var(--surface); cursor: pointer;
+    }
+    .radio-option input[type="radio"] { accent-color: var(--accent); inline-size: 1.125rem; block-size: 1.125rem; margin: 0; flex-shrink: 0; }
+    .radio-option label { flex: 1; display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; font-size: 0.9rem; font-weight: 600; cursor: pointer; }
+    .radio-price { color: var(--accent); font-weight: 800; font-variant-numeric: tabular-nums; }
+    .radio-option:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
+    .form-submit { inline-size: 100%; min-block-size: 3.375rem; font-size: 1rem; }
+    .form-submit-error { padding: 0.75rem 0.95rem; border-radius: var(--radius-sm); border: 1.5px solid var(--error); background: var(--error-bg); color: var(--error); font-size: 0.875rem; font-weight: 600; }
+    .form-submit-error[hidden] { display: none; }
+    .form-footnote { font-size: 0.8125rem; color: var(--text-muted); text-align: center; }
+    .hp-field { position: absolute; inset-inline-start: -9999px; block-size: 1px; inline-size: 1px; overflow: hidden; }
+    .form-success { display: grid; gap: 0.9rem; padding: 1.25rem; border-radius: var(--radius-sm); background: var(--success-bg); border: 1.5px solid var(--success); }
+    .form-success h3 { color: var(--success); }
+    .form-success[hidden] { display: none; }
+
+    /* Identical Footer */
+    .site-footer { background: var(--ink); color: #d2dae0; border-block-start: 1px solid #2b343b; padding-block: 2.5rem; }
+    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.5rem; }
+    .footer-brand { color: #ffffff; }
+    .footer-brand p { font-size: 0.875rem; color: #b7c2ca; margin-block-start: 0.35rem; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; list-style: none; margin: 0; padding: 0; font-size: 0.875rem; }
+    .footer-links a { text-decoration: none; color: #e2e8ed; }
+    .footer-links a:hover { text-decoration: underline; }
+    .footer-bottom { margin-block-start: 1.5rem; padding-block-start: 1.25rem; border-block-start: 1px solid #2b343b; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 1.5rem; font-size: 0.8125rem; color: #aeb9c2; }
+
+    @media (pointer: coarse) { .chip-btn, .btn-sm { min-block-size: 2.875rem; } }
+    @media (forced-colors: active) { .btn, .price-card, .impact-card, .form-card, .dollhouse-controls { border: 1px solid CanvasText; } }
+  </style>
+</head>
+<body>
+  <a href="#main-heading" class="skip-link visually-hidden">Skip to main content</a>
+
+  <!-- Identical Sticky Header (matching index.html) -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="Supercraft Media home">
+        <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+          <rect width="32" height="32" rx="6" fill="#121619"/>
+          <path d="M8 11.5L16 7l8 4.5v9L16 25l-8-4.5v-9z" fill="none" stroke="#FAF9F6" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M16 16l8-4.5M16 16v9M16 16l-8-4.5" fill="none" stroke="#33B391" stroke-width="2" stroke-linejoin="round"/>
+        </svg>
+        <span>Supercraft Media</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary">
+        <ul>
+          <li><a href="index.html#solutions">Solutions</a></li>
+          <li><a href="index.html#roi-comparison">ROI Comparison</a></li>
+          <li><a href="index.html#case-studies">Case Studies</a></li>
+          <li><a href="3d-floor-plans.html" aria-current="page">3D Floor Plans</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#order-form" class="btn btn-primary btn-sm header-cta">Order 3D Plan — $99</a>
+        <button type="button" class="menu-toggle" id="menu-open-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav-dialog">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"/>
+            <line x1="4" y1="12" x2="20" y2="12"/>
+            <line x1="4" y1="17" x2="20" y2="17"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <dialog id="mobile-nav-dialog" class="mobile-nav" aria-label="Site navigation" closedby="any">
+    <div class="mobile-nav-head">
+      <strong>Supercraft Media</strong>
+      <button type="button" class="mobile-nav-close" id="menu-close-btn" aria-label="Close navigation menu">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="6" y1="6" x2="18" y2="18"/>
+          <line x1="18" y1="6" x2="6" y2="18"/>
+        </svg>
+      </button>
+    </div>
+    <ul>
+      <li><a href="index.html#solutions" data-close-nav>Solutions</a></li>
+      <li><a href="index.html#roi-comparison" data-close-nav>ROI Comparison</a></li>
+      <li><a href="index.html#case-studies" data-close-nav>Case Studies</a></li>
+      <li><a href="3d-floor-plans.html" aria-current="page" data-close-nav>3D Floor Plans</a></li>
+    </ul>
+    <a href="#order-form" class="btn btn-primary" style="inline-size: 100%;" data-close-nav>Order 3D Plan — $99</a>
+  </dialog>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="main-heading">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">For Rental Owners &amp; Listing Agents</p>
+          <h1 id="main-heading" tabindex="-1">Turn Flat 2D Floor Plans Into 3D Renders That Lease Units Faster</h1>
+          <p class="hero-subhead">
+            Every extra week an empty 2BR sits on Zillow or Apartments.com costs <strong>$500–$1,200 in lost rent</strong>. Send us your existing 2D blueprint or listing link—we deliver a sunlit, portal-ready 3D render or interactive dollhouse prospects can rotate on their phone in 48 hours.
+          </p>
+          <div class="hero-ctas">
+            <a href="#order-form" class="btn btn-primary" data-select-package="Starter $99 (1 Unit)">Start a 3D Floor Plan — $99</a>
+            <a href="#interactive-3d" class="btn btn-secondary">Try Live 3D Demo &darr;</a>
+          </div>
+          <ul class="trust-strip" aria-label="Service guarantees">
+            <li>48-Hour Delivery</li>
+            <li aria-hidden="true" class="trust-sep">&bull;</li>
+            <li>One-Time Fee (No Subscription)</li>
+            <li aria-hidden="true" class="trust-sep">&bull;</li>
+            <li>100% Dimension Match Guarantee</li>
+          </ul>
+        </div>
+
+        <figure class="hero-media">
+          <div class="asset-frame">
+            <img
+              src="assets/floorplans/hero-3d-cutaway-1200w.webp"
+              srcset="assets/floorplans/hero-3d-cutaway-800w.webp 800w, assets/floorplans/hero-3d-cutaway-1200w.webp 1152w"
+              sizes="(max-width: 58rem) 100vw, 48vw"
+              alt="Photorealistic isometric 3D cutaway floor plan of a furnished 1,188 sq ft 2-bedroom 2-bath corner apartment with living salon, marble kitchen island, primary suite, home office, and glass balcony"
+              width="1152"
+              height="864"
+              fetchpriority="high"
+              decoding="sync"
+            >
+          </div>
+          <figcaption class="hero-caption">
+            <span><strong>Concept Demo:</strong> 2BR / 2BA Corner Rental &bull; 1,188 sq ft + Terrace</span>
+            <span>Portal-ready 4K WebP/PNG</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Vacancy Economics -->
+    <section class="section section-muted" aria-labelledby="why-heading">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Why Portals Reward 3D</p>
+          <h2 id="why-heading">Black-and-White Lines Cost You Qualified Renters</h2>
+          <p class="section-lead">
+            Most rental portals bury flat PDFs at the end of photo carousels. Upgrading that single image turns casual scrollers into serious tour bookings.
+          </p>
+        </div>
+
+        <div class="impact-strip">
+          <article class="impact-card">
+            <span class="impact-num">3&times;</span>
+            <strong>More scroll-stop engagement</strong>
+            <p>Renters immediately grasp room flow, King-bed clearance, and daylight instead of guessing from tiny measurements.</p>
+          </article>
+          <article class="impact-card">
+            <span class="impact-num">$99</span>
+            <strong>Vs. $700+ lost to 1 vacant week</strong>
+            <p>One faster lease decision pays for the 3D floor plan many times over—with zero recurring software fees.</p>
+          </article>
+          <article class="impact-card">
+            <span class="impact-num">100%</span>
+            <strong>Portal &amp; social ready</strong>
+            <p>Drop straight into Zillow, Apartments.com, StreetEasy, Rightmove, Airbnb, email follow-ups, and Reels.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2D CAD ↔ 3D Render Pixel-Aligned Before/After Slider -->
+    <section id="before-after-3d" class="section cv-auto" aria-labelledby="compare-3d-heading">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Side-By-Side Proof</p>
+          <h2 id="compare-3d-heading">What Prospects Actually See When You Upgrade Your Listing</h2>
+          <p class="section-lead">
+            Drag the divider across to compare a typical monochrome listing plan against our sunlit 3D cutaway—identical walls, windows, and room proportions, dramatically higher renter confidence.
+          </p>
+        </div>
+
+        <div class="compare-tabs-wrap">
+          <div class="tablist" id="plan-compare-tablist" role="tablist" aria-label="Floor plan before and after samples">
+            <button type="button" role="tab" class="tab-btn" id="plan-tab-duplex" data-plan-key="duplex" aria-selected="true" tabindex="0">
+              <span>3BR + Den Duplex</span>
+              <span class="tab-pill">2 Levels</span>
+            </button>
+            <button type="button" role="tab" class="tab-btn" id="plan-tab-corner" data-plan-key="corner" aria-selected="false" tabindex="-1">
+              <span>2BR / 2BA Corner Unit</span>
+              <span class="tab-pill">1,188 sq ft</span>
+            </button>
+          </div>
+          <span style="font-size: 0.8125rem; font-weight: 600; color: var(--text-muted);">100% matched walls, doors &amp; fixtures</span>
+        </div>
+
+        <div class="compare-stage" id="compare-stage" role="tabpanel" aria-labelledby="plan-tab-duplex">
+          <div class="compare-layer compare-before">
+            <img
+              id="compare-before-img"
+              src="assets/floorplans/duplex-2d-1200w.webp"
+              srcset="assets/floorplans/duplex-2d-800w.webp 800w, assets/floorplans/duplex-2d-1200w.webp 1200w"
+              sizes="(max-width: 62rem) 100vw, 62rem"
+              alt="Original black-and-white 2D two-level duplex floor plan showing Level 1 Living/Dining, Kitchen, Primary Bedroom, and Level 2 Bedroom 2, Bedroom 3, Den, and Laundry"
+              width="1152"
+              height="864"
+              loading="lazy"
+              decoding="async"
+            >
+          </div>
+          <div class="compare-layer compare-after">
+            <img
+              id="compare-after-img"
+              src="assets/floorplans/duplex-3d-1200w.webp"
+              srcset="assets/floorplans/duplex-3d-800w.webp 800w, assets/floorplans/duplex-3d-1200w.webp 1152w"
+              sizes="(max-width: 62rem) 100vw, 62rem"
+              alt="Photorealistic overhead 3D cutaway render of the exact same two-level 3-bedroom plus den duplex with European oak flooring, fully furnished rooms, closets, kitchen appliances, and U-shaped oak stairs"
+              width="1152"
+              height="864"
+              loading="lazy"
+              decoding="async"
+            >
+          </div>
+
+          <span class="compare-label compare-label-before" aria-hidden="true">Flat 2D Portal Plan</span>
+          <span class="compare-label compare-label-after" aria-hidden="true">3D Cutaway Render</span>
+
+          <div class="compare-divider" aria-hidden="true">
+            <span class="compare-handle">
+              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 7l-5 5 5 5"/>
+                <path d="M15 7l5 5-5 5"/>
+              </svg>
+            </span>
+          </div>
+
+          <label for="compare-range" class="visually-hidden">Compare flat 2D portal floor plan (left) with photorealistic 3D cutaway render (right)</label>
+          <input type="range" id="compare-range" class="compare-range" min="0" max="100" value="50" aria-valuetext="50 percent split showing 2D portal plan on left and 3D cutaway render on right">
+        </div>
+
+        <p class="compare-spec-bar" id="compare-spec-bar" aria-live="polite">
+          <strong>3BR + Den Duplex (2 Levels):</strong> Level 1 Living/Dining (12&prime;&times;11&prime;7&Prime;), Galley Kitchen (R/Range/DW), Primary Suite (10&prime;10&Prime;&times;14&prime;) &amp; Full Bath &bull; Level 2 Bed 2 (11&prime;4&Prime;&times;13&prime;10&Prime;), Bed 3 (11&prime;5&Prime;&times;11&prime;4&Prime;), Den (11&prime;5&Prime;&times;8&prime;2&Prime;), W/D &amp; 3 Walk-In Closets.
+        </p>
+
+        <div class="compare-helper">
+          <span>Drag with mouse or touch, or use Left/Right arrow keys to compare layout precision.</span>
+          <button type="button" class="btn btn-secondary btn-sm" id="compare-reset-btn">Reset 50/50</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Interactive Three.js 3D Dollhouse Viewer (Facade Pattern — zero initial JS cost) -->
+    <section id="interactive-3d" class="section section-muted cv-auto" aria-labelledby="dollhouse-heading">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Live Interactive 3D Demo</p>
+          <h2 id="dollhouse-heading">Let Remote Renters Rotate &amp; Inspect Every Room</h2>
+          <p class="section-lead">
+            Included with our <strong>$189 Interactive Pack</strong>: give out-of-state or busy renters a real 3D dollhouse they can orbit 360&deg;, zoom into the kitchen island, switch Morning Sun to Golden Dusk, and check bed clearance before booking a tour.
+          </p>
+        </div>
+
+        <div class="compare-tabs-wrap" style="max-inline-size: 100%; margin-inline: 0;">
+          <div class="tablist" id="tour-3d-tablist" role="tablist" aria-label="Interactive 3D floor plan tours" style="background: #e6e2d8;">
+            <button type="button" role="tab" class="tab-btn" id="tour-tab-duplex" data-tour-key="duplex" aria-selected="true" tabindex="0">
+              <span>3BR + Den Duplex</span>
+              <span class="tab-pill">2-Story 3D Tour</span>
+            </button>
+            <button type="button" role="tab" class="tab-btn" id="tour-tab-corner" data-tour-key="corner" aria-selected="false" tabindex="-1">
+              <span>2BR / 2BA Corner Unit</span>
+              <span class="tab-pill">1,188 sq ft</span>
+            </button>
+          </div>
+          <span style="font-size: 0.8125rem; font-weight: 600; color: var(--text-muted);">Side-by-Side, Stacked 2-Story &amp; Guided Room Tour</span>
+        </div>
+
+        <div id="dollhouse-slot" role="tabpanel" aria-labelledby="tour-tab-duplex">
+          <div class="dollhouse-facade">
+            <img
+              id="dollhouse-facade-img"
+              src="assets/floorplans/duplex-3d-1200w.webp"
+              srcset="assets/floorplans/duplex-3d-800w.webp 800w, assets/floorplans/duplex-3d-1200w.webp 1152w"
+              sizes="(max-width: 76rem) 100vw, 76rem"
+              alt="Preview of interactive 3D tour for the 2-level 3-bedroom plus den duplex floor plan"
+              width="1152"
+              height="864"
+              loading="lazy"
+              decoding="async"
+            >
+            <div class="facade-overlay">
+              <button type="button" class="btn btn-primary" id="launch-3d-btn">
+                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2l9 5v10l-9 5-9-5V7l9-5z"/><path d="M12 12l9-5M12 12v10M12 12L3 7"/></svg>
+                <span id="launch-3d-label">Launch Live 3D Duplex Tour</span>
+              </button>
+              <p class="facade-hint" id="launch-3d-hint">Real-time WebGL &bull; Side-by-Side or Stacked 2-Story &bull; Guided Room Tour &bull; Morning / Dusk</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Transparent One-Time Pricing -->
+    <section id="pricing" class="section cv-auto" aria-labelledby="pricing-heading">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Simple One-Time Pricing</p>
+          <h2 id="pricing-heading">Less Than One Day of Vacancy. Yours Forever.</h2>
+          <p class="section-lead">
+            No retainers. No monthly 3D software subscriptions. Send your 2D floor plan once and own the portal renders and assets outright.
+          </p>
+        </div>
+
+        <div class="pricing-grid">
+          <article class="price-card">
+            <span class="price-badge price-badge-neutral">Fast Entry</span>
+            <h3>Starter 3D Render</h3>
+            <div class="price-amount-row">
+              <span class="price-amount">$99</span>
+              <span class="price-term">one-time &bull; 48h</span>
+            </div>
+            <p class="price-anchor">Best for single rental listings</p>
+            <ul class="price-list">
+              <li><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="currentColor"><path fill-rule="evenodd" d="M16.704 5.29a1 1 0 0 1 .006 1.414l-7.2 7.25a1 1 0 0 1-1.42-.004L3.29 9.15a1 1 0 1 1 1.42-1.408l4.093 4.12 6.487-6.53a1 1 0 0 1 1.414-.042Z" clip-rule="evenodd"/></svg><span>1 unit up to 1,500 sq ft</span></li>
+              <li><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="currentColor"><path fill-rule="evenodd" d="M16.704 5.29a1 1 0 0 1 .006 1.414l-7.2 7.25a1 1 0 0 1-1.42-.004L3.29 9.15a1 1 0 1 1 1.42-1.408l4.093 4.12 6.487-6.53a1 1 0 0 1 1.414-.042Z" clip-rule="evenodd"/></svg><span>Sunlit 3D cutaway render (4K PNG + WebP)</span></li>
+              <li><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="currentColor"><path fill-rule="evenodd" d="M16.704 5.29a1 1 0 0 1 .006 1.414l-7.2 7.25a1 1 0 0 1-1.42-.004L3.29 9.15a1 1 0 1 1 1.42-1.408l4.093 4.12 6.487-6.53a1 1 0 0 1 1.414-.042Z" clip-rule="evenodd"/></svg><span>Matched room dimensions &amp; labels version</span></li>
+              <li><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="currentColor"><path fill-rule="evenodd" d="M16.704 5.29a1 1 0 0 1 .006 1.414l-7.2 7.25a1 1 0 0 1-1.42-.004L3.29 9.15a1 1 0 1 1 1.42-1.408l4.093 4.12 6.487-6.53a1 1 0 0 1 1.414-.042Z" clip-rule="evenodd"/></svg><span>1 revision round &amp; full portal rights</span></li>
+            </ul>
+            <a href="#order-form" class="btn btn-secondary" data-select-package="Starter $99 (1 Unit)">Select Starter — $99</a>
+          </article>
+
+          <article class="price-card featured">
+            <span class="price-badge">Most Popular</span>
+            <h3>Portal-Ready Interactive Pack</h3>
+            <div class="price-amount-row">
+              <span class="price-amount">$189</span>
+              <span class="price-term">one-time &bull; 48–72h</span>
+            </div>
+            <p class="price-anchor">Includes the live 3D dollhouse demo above</p>
+            <ul class="price-list">
+              <li><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="currentColor"><path fill-rule="evenodd" d="M16.704 5.29a1 1 0 0 1 .006 1.414l-7.2 7.25a1 1 0 0 1-1.42-.004L3.29 9.15a1 1 0 1 1 1.42-1.408l4.093 4.12 6.487-6.53a1 1 0 0 1 1.414-.042Z" clip-rule="evenodd"/></svg><span>1 unit up to 2,200 sq ft</span></li>
+              <li><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="currentColor"><path fill-rule="evenodd" d="M16.704 5.29a1 1 0 0 1 .006 1.414l-7.2 7.25a1 1 0 0 1-1.42-.004L3.29 9.15a1 1 0 1 1 1.42-1.408l4.093 4.12 6.487-6.53a1 1 0 0 1 1.414-.042Z" clip-rule="evenodd"/></svg><span><strong>Shareable interactive 3D Dollhouse</strong> link + embed files</span></li>
+              <li><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="currentColor"><path fill-rule="evenodd" d="M16.704 5.29a1 1 0 0 1 .006 1.414l-7.2 7.25a1 1 0 0 1-1.42-.004L3.29 9.15a1 1 0 1 1 1.42-1.408l4.093 4.12 6.487-6.53a1 1 0 0 1 1.414-.042Z" clip-rule="evenodd"/></svg><span>3 high-res renders + Morning &amp; Dusk moods</span></li>
+              <li><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="currentColor"><path fill-rule="evenodd" d="M16.704 5.29a1 1 0 0 1 .006 1.414l-7.2 7.25a1 1 0 0 1-1.42-.004L3.29 9.15a1 1 0 1 1 1.42-1.408l4.093 4.12 6.487-6.53a1 1 0 0 1 1.414-.042Z" clip-rule="evenodd"/></svg><span>2D &rarr; 3D comparison card for Reels &amp; ads</span></li>
+              <li><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="currentColor"><path fill-rule="evenodd" d="M16.704 5.29a1 1 0 0 1 .006 1.414l-7.2 7.25a1 1 0 0 1-1.42-.004L3.29 9.15a1 1 0 1 1 1.42-1.408l4.093 4.12 6.487-6.53a1 1 0 0 1 1.414-.042Z" clip-rule="evenodd"/></svg><span>2 revision rounds &amp; full commercial rights</span></li>
+            </ul>
+            <a href="#order-form" class="btn btn-primary" data-select-package="Interactive Pack $189">Select Interactive Pack — $189</a>
+          </article>
+
+          <article class="price-card">
+            <span class="price-badge price-badge-neutral">Save $40 / Unit</span>
+            <h3>Portfolio &amp; Landlord Pack</h3>
+            <div class="price-amount-row">
+              <span class="price-amount">$149</span>
+              <span class="price-term">/ unit &bull; 3+ units</span>
+            </div>
+            <p class="price-anchor">For multi-unit owners &amp; leasing teams</p>
+            <ul class="price-list">
+              <li><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="currentColor"><path fill-rule="evenodd" d="M16.704 5.29a1 1 0 0 1 .006 1.414l-7.2 7.25a1 1 0 0 1-1.42-.004L3.29 9.15a1 1 0 1 1 1.42-1.408l4.093 4.12 6.487-6.53a1 1 0 0 1 1.414-.042Z" clip-rule="evenodd"/></svg><span>Consistent finishes &amp; lighting across all units</span></li>
+              <li><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="currentColor"><path fill-rule="evenodd" d="M16.704 5.29a1 1 0 0 1 .006 1.414l-7.2 7.25a1 1 0 0 1-1.42-.004L3.29 9.15a1 1 0 1 1 1.42-1.408l4.093 4.12 6.487-6.53a1 1 0 0 1 1.414-.042Z" clip-rule="evenodd"/></svg><span>Interactive 3D Dollhouse for every floor plate</span></li>
+              <li><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="currentColor"><path fill-rule="evenodd" d="M16.704 5.29a1 1 0 0 1 .006 1.414l-7.2 7.25a1 1 0 0 1-1.42-.004L3.29 9.15a1 1 0 1 1 1.42-1.408l4.093 4.12 6.487-6.53a1 1 0 0 1 1.414-.042Z" clip-rule="evenodd"/></svg><span>Branded logo stamp &amp; listing pack crops</span></li>
+              <li><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="currentColor"><path fill-rule="evenodd" d="M16.704 5.29a1 1 0 0 1 .006 1.414l-7.2 7.25a1 1 0 0 1-1.42-.004L3.29 9.15a1 1 0 1 1 1.42-1.408l4.093 4.12 6.487-6.53a1 1 0 0 1 1.414-.042Z" clip-rule="evenodd"/></svg><span>5-day sprint &amp; priority producer support</span></li>
+            </ul>
+            <a href="#order-form" class="btn btn-dark" data-select-package="Portfolio $149/unit (3+)">Request Portfolio Slot</a>
+          </article>
+        </div>
+
+        <p class="pricing-footnote">
+          <strong>100% Dimension Match Guarantee:</strong> If any wall, door swing, or room proportion differs from the 2D plan you sent, we revise it free until it matches.
+        </p>
+      </div>
+    </section>
+
+    <!-- 3-Step Process & Exclusive Native FAQ -->
+    <section class="section section-dark on-dark cv-auto" aria-labelledby="how-heading">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow" style="color: #f3b888;">Fast Turnaround</p>
+          <h2 id="how-heading">Zero Site Visits. Live on Your Listing in 48 Hours.</h2>
+        </div>
+
+        <ol class="process-grid">
+          <li class="process-item">
+            <span class="process-num">STEP 01</span>
+            <strong>Send your 2D plan or listing URL</strong>
+            <span>PDF, JPG screenshot, hand sketch, DWG, or your live Zillow/portal link works.</span>
+          </li>
+          <li class="process-item">
+            <span class="process-num">STEP 02</span>
+            <strong>We render &amp; verify dimensions</strong>
+            <span>Walls, windows, furniture scale, and flooring finishes are built to match your unit.</span>
+          </li>
+          <li class="process-item">
+            <span class="process-num">STEP 03</span>
+            <strong>Upload &amp; lease faster</strong>
+            <span>Receive portal-sized WebP/PNG files (plus your shareable 3D link on the $189 pack).</span>
+          </li>
+        </ol>
+
+        <section aria-label="Frequently asked questions">
+          <div class="faq-list">
+            <details class="faq-item" name="fp-faq" open>
+              <summary>What file formats can I send you?</summary>
+              <p>Anything showing room layout and measurements: a PDF floor plan, CAD/DWG, JPG screenshot from a listing portal, hand-drawn sketch with dimensions, or simply your live Zillow/Apartments.com URL.</p>
+            </details>
+            <details class="faq-item" name="fp-faq">
+              <summary>Will the 3D render match my real apartment finishes?</summary>
+              <p>Yes. Share 2–3 quick room photos and we match flooring tones (oak, tile, carpet), cabinet colors, and countertop style—or stage it in clean neutral modern finishes if the unit is currently empty.</p>
+            </details>
+            <details class="faq-item" name="fp-faq">
+              <summary>Are there any monthly hosting fees for the interactive 3D dollhouse?</summary>
+              <p>No. Static 3D renders are yours forever. The $189 Interactive Pack includes 12 months of hosting plus self-hostable HTML/JS/3D files so you can keep it live on your own domain indefinitely at zero ongoing cost.</p>
+            </details>
+            <details class="faq-item" name="fp-faq">
+              <summary>When do I pay?</summary>
+              <p>Submit the brief below to reserve your 48-hour slot—zero upfront card collected on this form. A producer confirms your plan readability and sends a simple invoice link before production starts.</p>
+            </details>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- Order / Project Brief Form (Connected to Live Make.com Webhook) -->
+    <section id="order-form" class="section cv-auto" aria-labelledby="order-heading">
+      <div class="container form-layout">
+        <div class="form-pitch">
+          <p class="eyebrow">Reserve Your 48-Hour Slot</p>
+          <h2 id="order-heading">Order Your 3D Floor Plan</h2>
+          <p class="section-lead">
+            Pick a package, drop your work email, and paste the link to your existing 2D floor plan or rental listing. We reply within 1 business day to confirm exact delivery timing.
+          </p>
+          <ul class="guarantee-list">
+            <li><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.704-9.296a1 1 0 0 0-1.408-1.408L9 10.586 7.704 9.296a1 1 0 0 0-1.408 1.408l2 2a1 1 0 0 0 1.408 0l4-4Z" clip-rule="evenodd"/></svg><span><strong>No payment collected here:</strong> Producer verifies your plan first before sending an invoice.</span></li>
+            <li><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.704-9.296a1 1 0 0 0-1.408-1.408L9 10.586 7.704 9.296a1 1 0 0 0-1.408 1.408l2 2a1 1 0 0 0 1.408 0l4-4Z" clip-rule="evenodd"/></svg><span><strong>100% Dimension Match Guarantee:</strong> Free edits until layout matches your 2D plan.</span></li>
+            <li><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.704-9.296a1 1 0 0 0-1.408-1.408L9 10.586 7.704 9.296a1 1 0 0 0-1.408 1.408l2 2a1 1 0 0 0 1.408 0l4-4Z" clip-rule="evenodd"/></svg><span><strong>Full commercial rights:</strong> Use on portals, brochures, Instagram, and email forever.</span></li>
+          </ul>
+          <p class="sla-note"><strong>Direct reply:</strong> Every brief goes straight to a senior 3D producer within 1 business day. No drip spam.</p>
+        </div>
+
+        <div class="form-card">
+          <form id="fp-order-form" class="lead-form" action="#order-form" method="POST" novalidate aria-labelledby="order-heading">
+            <div class="hp-field" aria-hidden="true">
+              <label for="fp-fax">Leave this field blank</label>
+              <input type="text" id="fp-fax" name="company_fax" tabindex="-1" autocomplete="off">
+            </div>
+
+            <div class="field">
+              <label for="fp-email">Work Email <span aria-hidden="true">*</span></label>
+              <span id="fp-email-hint" class="hint">Format: name@company.com — we send confirmation and invoice here.</span>
+              <input
+                type="email"
+                id="fp-email"
+                name="work_email"
+                required
+                inputmode="email"
+                autocomplete="email"
+                autocorrect="off"
+                autocapitalize="none"
+                spellcheck="false"
+                enterkeyhint="next"
+                placeholder="alex@propertygroup.com"
+                aria-describedby="fp-email-hint"
+                aria-invalid="false"
+                data-error="fp-email-error"
+              >
+              <span id="fp-email-error" class="error-msg">
+                <span role="img" aria-label="Error">!</span>
+                <span>Enter a valid email address in the format name@company.com.</span>
+              </span>
+            </div>
+
+            <div class="field">
+              <fieldset>
+                <legend>Select Package <span aria-hidden="true">*</span></legend>
+                <div class="pkg-grid">
+                  <div class="radio-option">
+                    <input type="radio" id="pkg-starter" name="package" value="Starter $99 (1 Unit)" required aria-invalid="false" data-error="fp-pkg-error">
+                    <label for="pkg-starter"><span>Starter 3D Render (1 unit, 48h)</span><span class="radio-price">$99</span></label>
+                  </div>
+                  <div class="radio-option">
+                    <input type="radio" id="pkg-interactive" name="package" value="Interactive Pack $189" checked aria-invalid="false" data-error="fp-pkg-error">
+                    <label for="pkg-interactive"><span>Portal-Ready Interactive Pack</span><span class="radio-price">$189</span></label>
+                  </div>
+                  <div class="radio-option">
+                    <input type="radio" id="pkg-portfolio" name="package" value="Portfolio $149/unit (3+)" aria-invalid="false" data-error="fp-pkg-error">
+                    <label for="pkg-portfolio"><span>Portfolio Pack (3+ units)</span><span class="radio-price">$149/ea</span></label>
+                  </div>
+                </div>
+                <span id="fp-pkg-error" class="error-msg fieldset-error">
+                  <span role="img" aria-label="Error">!</span>
+                  <span>Choose the package that best fits your listing.</span>
+                </span>
+              </fieldset>
+            </div>
+
+            <div class="field">
+              <label for="fp-link">Link to 2D Floor Plan or Listing <span style="font-weight: 400; color: var(--text-muted);">(Optional)</span></label>
+              <span id="fp-link-hint" class="hint">Include https:// — Zillow, Apartments.com, Drive, Dropbox, or PDF URL.</span>
+              <input
+                type="url"
+                id="fp-link"
+                name="asset_link"
+                inputmode="url"
+                autocomplete="url"
+                autocorrect="off"
+                autocapitalize="none"
+                spellcheck="false"
+                enterkeyhint="done"
+                placeholder="https://www.zillow.com/homedetails/..."
+                aria-describedby="fp-link-hint"
+                aria-invalid="false"
+                data-error="fp-link-error"
+              >
+              <span id="fp-link-error" class="error-msg">
+                <span role="img" aria-label="Error">!</span>
+                <span>Enter a valid URL starting with https:// or leave this field blank.</span>
+              </span>
+            </div>
+
+            <span id="fp-submit-error" class="form-submit-error" role="alert" hidden></span>
+            <button type="submit" class="btn btn-primary form-submit" id="fp-submit-btn">Reserve My 3D Floor Plan</button>
+            <p class="form-footnote">No payment taken now. Your floor plan stays confidential.</p>
+          </form>
+
+          <div id="fp-success" class="form-success" role="status" aria-live="polite" hidden>
+            <h3 id="fp-success-heading" tabindex="-1">Order brief received</h3>
+            <p id="fp-success-summary">We have queued your 3D floor plan request and will reply within 1 business day.</p>
+            <button type="button" class="btn btn-secondary btn-sm" id="fp-reset-btn" style="justify-self: start;">Submit Another Unit</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Identical Footer (matching index.html) -->
+  <footer class="site-footer on-dark">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <a href="index.html" class="brand" style="color: #ffffff;">
+            <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
+              <rect width="32" height="32" rx="6" fill="#232c33"/>
+              <path d="M8 11.5L16 7l8 4.5v9L16 25l-8-4.5v-9z" fill="none" stroke="#FAF9F6" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M16 16l8-4.5M16 16v9M16 16l-8-4.5" fill="none" stroke="#6ee7c8" stroke-width="2" stroke-linejoin="round"/>
+            </svg>
+            <span>Supercraft Media</span>
+          </a>
+          <p>Commercial product visuals, B2B hardware renders &amp; interactive 3D floor plans.</p>
+        </div>
+        <nav aria-label="Footer">
+          <ul class="footer-links">
+            <li><a href="index.html#solutions">Solutions</a></li>
+            <li><a href="index.html#roi-comparison">ROI Comparison</a></li>
+            <li><a href="index.html#case-studies">Case Studies</a></li>
+            <li><a href="3d-floor-plans.html" aria-current="page">3D Floor Plans</a></li>
+            <li><a href="#order-form">Order 3D Plan</a></li>
+            <li><a href="mailto:hello@supercraftmedia.com">hello@supercraftmedia.com</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Supercraft Media. All rights reserved.</span>
+        <span>48-Hour Delivery &bull; Zero Monthly Subscriptions &bull; 100% Dimension Match Guarantee</span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="floorplans-page.js"></script>
+</body>
+</html>
