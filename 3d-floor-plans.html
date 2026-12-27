@@ -230,7 +230,7 @@
     }
     .brand svg { inline-size: 2rem; block-size: 2rem; flex-shrink: 0; }
     .primary-nav { display: none; }
-    .primary-nav ul { display: flex; align-items: center; gap: clamp(1.25rem, 2.5vw, 2.25rem); list-style: none; margin: 0; padding: 0; }
+    .primary-nav ul { display: flex; align-items: center; gap: clamp(1rem, 2.2vw, 2rem); list-style: none; margin: 0; padding: 0; }
     .primary-nav a {
       display: inline-flex;
       align-items: center;
@@ -239,6 +239,7 @@
       font-weight: 500;
       color: var(--text-secondary);
       text-decoration: none;
+      white-space: nowrap;
     }
     .primary-nav a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 0.3em; }
     .primary-nav a[aria-current="page"] { color: var(--accent); font-weight: 700; text-decoration: underline; text-underline-thickness: 2px; text-underline-offset: 0.35em; }
@@ -256,7 +257,7 @@
       background: var(--surface);
       cursor: pointer;
     }
-    @media (min-width: 48rem) {
+    @media (min-width: 56rem) {
       .primary-nav { display: block; }
       .header-cta { display: inline-flex; }
       .menu-toggle { display: none; }
@@ -691,6 +692,7 @@
           <li><a href="index.html#roi-comparison">ROI Comparison</a></li>
           <li><a href="index.html#case-studies">Case Studies</a></li>
           <li><a href="3d-floor-plans.html" aria-current="page">3D Floor Plans</a></li>
+          <li><a href="blog.html">Blog</a></li>
         </ul>
       </nav>
 
@@ -722,6 +724,7 @@
       <li><a href="index.html#roi-comparison" data-close-nav>ROI Comparison</a></li>
       <li><a href="index.html#case-studies" data-close-nav>Case Studies</a></li>
       <li><a href="3d-floor-plans.html" aria-current="page" data-close-nav>3D Floor Plans</a></li>
+      <li><a href="blog.html" data-close-nav>Blog</a></li>
     </ul>
     <a href="#order-form" class="btn btn-primary" style="inline-size: 100%;" data-close-nav>Order 3D Plan — $99</a>
   </dialog>
@@ -1184,6 +1187,7 @@
             <li><a href="index.html#roi-comparison">ROI Comparison</a></li>
             <li><a href="index.html#case-studies">Case Studies</a></li>
             <li><a href="3d-floor-plans.html" aria-current="page">3D Floor Plans</a></li>
+            <li><a href="blog.html">Blog</a></li>
             <li><a href="#order-form">Order 3D Plan</a></li>
             <li><a href="mailto:hello@supercraftmedia.com">hello@supercraftmedia.com</a></li>
           </ul>

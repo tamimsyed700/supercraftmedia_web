@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog &amp; Visual Production Guides | Supercraft Media</title>
+  <meta name="description" content="Practical guides on AI product visuals, Google Nano Banana 3 workflows, packaging mockups, and 3D visualization for small businesses and D2C brands.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://supercraftmedia.com/blog.html">
+  <meta name="theme-color" content="#FAF9F6">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Supercraft Media Blog | Product Visuals &amp; AI Studio Guides">
+  <meta property="og:description" content="Actionable articles and visual breakdowns showing how small businesses cut studio overhead and launch faster.">
+  <meta property="og:url" content="https://supercraftmedia.com/blog.html">
+  <meta property="og:image" content="https://supercraftmedia.com/assets/blog/nano-banana-3/og-nano-banana-3.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Supercraft Media Blog | Product Visuals &amp; AI Studio Guides">
+  <meta name="twitter:description" content="Explore how tools like Google Nano Banana 3 help small business owners create studio-grade mockups, lifestyle scenes, and launch ads.">
+  <meta name="twitter:image" content="https://supercraftmedia.com/assets/blog/nano-banana-3/og-nano-banana-3.jpg">
+
+  <!-- Inline SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23121619'/%3E%3Cpath d='M8 11.5L16 7l8 4.5v9L16 25l-8-4.5v-9z' fill='none' stroke='%23FAF9F6' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M16 16l8-4.5M16 16v9M16 16l-8-4.5' fill='none' stroke='%2333B391' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
+
+  <!-- Structured Data (Blog) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Blog",
+    "name": "Supercraft Media Blog",
+    "url": "https://supercraftmedia.com/blog.html",
+    "description": "Practical visual production guides, AI workflows, and real-world product examples for small business owners.",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Supercraft Media",
+      "url": "https://supercraftmedia.com"
+    },
+    "blogPost": [
+      {
+        "@type": "BlogPosting",
+        "headline": "How Google Nano Banana 3 Gives Small Businesses Agency-Grade Product Visuals",
+        "url": "https://supercraftmedia.com/nano-banana-3-for-small-business.html",
+        "datePublished": "2026-12-27",
+        "image": "https://supercraftmedia.com/assets/blog/nano-banana-3/og-nano-banana-3.jpg",
+        "author": {
+          "@type": "Organization",
+          "name": "Supercraft Media"
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #faf9f6;
+      --surface: #ffffff;
+      --surface-muted: #f1efea;
+      --surface-sand: #e7e2d8;
+      --ink: #121619;
+      --text: #14181b;
+      --text-secondary: #434b52;
+      --text-muted: #566068;
+      --accent: #0f5c4a;
+      --accent-hover: #0a4436;
+      --accent-soft: #e6f2ee;
+      --copper: #8f4d21;
+      --copper-soft: #f7ece3;
+      --border-subtle: #d6d2c9;
+      --border-ui: #5e676e;
+      --radius-sm: 0.375rem;
+      --radius-md: 0.625rem;
+      --radius-lg: 0.875rem;
+      --shadow-sm: 0 1px 2px rgb(18 22 25 / 0.06), 0 4px 12px rgb(18 22 25 / 0.04);
+      --shadow-md: 0 6px 24px rgb(18 22 25 / 0.09);
+      --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --container-max: 76rem;
+      --header-h: 4.5rem;
+      --space-section: clamp(3rem, 5.5vw, 5rem);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--header-h) + 1rem);
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      -webkit-text-size-adjust: 100%;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+
+    body {
+      margin: 0;
+      min-block-size: 100dvh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.6;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: clip;
+    }
+
+    main { flex: 1; }
+
+    img, svg { display: block; max-inline-size: 100%; }
+    img { block-size: auto; }
+    h1, h2, h3 { margin: 0; color: var(--ink); line-height: 1.15; letter-spacing: -0.025em; text-wrap: balance; }
+    h1 { font-size: clamp(2.1rem, 1.4rem + 2.4vw, 3.25rem); font-weight: 700; letter-spacing: -0.032em; }
+    h2 { font-size: clamp(1.5rem, 1.2rem + 1.1vw, 2.1rem); font-weight: 700; }
+    h3 { font-size: clamp(1.15rem, 1.05rem + 0.35vw, 1.35rem); font-weight: 700; line-height: 1.25; }
+    p { margin: 0; text-wrap: pretty; }
+    a { color: inherit; }
+    button { font: inherit; color: inherit; }
+
+    :where(a:any-link, button, [tabindex="0"]):focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+    }
+    .on-dark :where(a:any-link, button):focus-visible { outline-color: #6ee7c8; }
+
+    .visually-hidden:where(:not(:focus-within, :active)) {
+      position: absolute !important;
+      clip-path: inset(50%) !important;
+      overflow: hidden !important;
+      width: 1px !important;
+      height: 1px !important;
+      margin: -1px !important;
+      padding: 0 !important;
+      border: 0 !important;
+      white-space: nowrap !important;
+    }
+
+    .skip-link:focus-visible {
+      position: fixed;
+      inset-block-start: 0.75rem;
+      inset-inline-start: 0.75rem;
+      z-index: 1000;
+      padding: 0.75rem 1.25rem;
+      border-radius: var(--radius-sm);
+      background: var(--ink);
+      color: #ffffff;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-inline-size: var(--container-max);
+      margin-inline: auto;
+      padding-inline: clamp(1rem, 3.5vw, 2rem);
+    }
+
+    .section { padding-block: var(--space-section); }
+    .section-muted { background: var(--surface-muted); border-block: 1px solid var(--border-subtle); }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--copper);
+    }
+    .eyebrow::before { content: ""; inline-size: 1.5rem; block-size: 2px; background: currentColor; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      min-block-size: 3rem;
+      padding: 0.75rem 1.375rem;
+      border: 2px solid transparent;
+      border-radius: var(--radius-sm);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      line-height: 1.2;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+    }
+    .btn-primary { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+    .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+    .btn-secondary { background: var(--surface); color: var(--ink); border-color: var(--border-ui); }
+    .btn-secondary:hover { background: var(--surface-muted); border-color: var(--ink); }
+    .btn-sm { min-block-size: 2.625rem; padding: 0.5rem 1.0625rem; font-size: 0.875rem; }
+
+    /* Identical Sticky Header */
+    .site-header {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 100;
+      background: rgb(250 249 246 / 0.94);
+      border-block-end: 1px solid var(--border-subtle);
+      backdrop-filter: blur(10px);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-block-size: var(--header-h);
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.625rem;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 1.0625rem;
+      letter-spacing: -0.02em;
+      flex-shrink: 0;
+    }
+    .brand svg { inline-size: 2rem; block-size: 2rem; flex-shrink: 0; }
+    .primary-nav { display: none; }
+    .primary-nav ul { display: flex; align-items: center; gap: clamp(1rem, 2.2vw, 2rem); list-style: none; margin: 0; padding: 0; }
+    .primary-nav a {
+      display: inline-flex;
+      align-items: center;
+      min-block-size: 2.75rem;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .primary-nav a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 0.3em; }
+    .primary-nav a[aria-current="page"] { color: var(--accent); font-weight: 700; text-decoration: underline; text-underline-thickness: 2px; text-underline-offset: 0.35em; }
+    .header-actions { display: flex; align-items: center; gap: 0.625rem; }
+    .header-cta { display: none; }
+    .menu-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-inline-size: 2.75rem;
+      min-block-size: 2.75rem;
+      padding: 0.5rem;
+      border: 1.5px solid var(--border-ui);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      cursor: pointer;
+    }
+    @media (min-width: 56rem) {
+      .primary-nav { display: block; }
+      .header-cta { display: inline-flex; }
+      .menu-toggle { display: none; }
+    }
+
+    dialog.mobile-nav {
+      margin: 0 0 0 auto;
+      inline-size: min(20rem, 88vw);
+      block-size: 100dvh;
+      max-block-size: 100dvh;
+      padding: 1.25rem 1.5rem 2rem;
+      border: 0;
+      border-inline-start: 1px solid var(--border-subtle);
+      background: var(--bg);
+      color: var(--ink);
+      box-shadow: var(--shadow-md);
+    }
+    dialog.mobile-nav::backdrop { background: rgb(18 22 25 / 0.48); }
+    .mobile-nav-head { display: flex; align-items: center; justify-content: space-between; padding-block-end: 1rem; border-block-end: 1px solid var(--border-subtle); }
+    .mobile-nav-close { min-inline-size: 2.75rem; min-block-size: 2.75rem; display: inline-flex; align-items: center; justify-content: center; border: 1.5px solid var(--border-ui); border-radius: var(--radius-sm); background: var(--surface); cursor: pointer; }
+    .mobile-nav ul { list-style: none; margin: 1.25rem 0 1.5rem; padding: 0; display: grid; gap: 0.25rem; }
+    .mobile-nav li a { display: flex; align-items: center; min-block-size: 3rem; font-size: 1.0625rem; font-weight: 600; text-decoration: none; border-block-end: 1px solid var(--surface-sand); }
+
+    /* Blog Header */
+    .blog-hero {
+      padding-block: clamp(2.25rem, 4.5vw, 4rem) clamp(2rem, 4vw, 3.25rem);
+      border-block-end: 1px solid var(--border-subtle);
+    }
+    .blog-hero-inner {
+      max-inline-size: 48rem;
+      display: grid;
+      gap: 0.95rem;
+    }
+    .blog-lead {
+      font-size: clamp(1.03rem, 0.98rem + 0.3vw, 1.16rem);
+      color: var(--text-secondary);
+      max-inline-size: 60ch;
+    }
+
+    /* Articles List */
+    .articles-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem 1rem;
+      margin-block-end: clamp(1.5rem, 3vw, 2.25rem);
+    }
+    .article-count {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .article-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 1.75rem;
+    }
+
+    /* Featured / Primary Article Card */
+    .article-card {
+      position: relative;
+      display: grid;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-subtle);
+      background: var(--surface);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .article-card:hover {
+      border-color: var(--accent);
+      box-shadow: 0 10px 30px rgb(18 22 25 / 0.12);
+    }
+    @media (min-width: 54rem) {
+      .article-card--featured {
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      }
+    }
+
+    .article-thumb {
+      margin: 0;
+      background: #ece8df;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+    }
+    @media (min-width: 54rem) {
+      .article-card--featured .article-thumb {
+        aspect-ratio: auto;
+        block-size: 100%;
+        min-block-size: 22rem;
+      }
+    }
+    .article-thumb img {
+      inline-size: 100%;
+      block-size: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+    .article-card:hover .article-thumb img {
+      transform: scale(1.02);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .article-thumb img { transition: none; }
+      .article-card:hover .article-thumb img { transform: none; }
+    }
+
+    .article-content {
+      padding: clamp(1.5rem, 3.2vw, 2.5rem);
+      display: grid;
+      gap: 1rem;
+      align-content: center;
+    }
+    .article-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem 0.75rem;
+    }
+    .tag-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.25rem 0.68rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .tag-pill--featured {
+      background: var(--copper-soft);
+      color: var(--copper);
+    }
+    .article-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem 0.65rem;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .article-title {
+      font-size: clamp(1.4rem, 1.15rem + 0.95vw, 1.95rem);
+      line-height: 1.18;
+    }
+    .article-title a {
+      text-decoration: none;
+    }
+    .article-title a:hover {
+      color: var(--accent);
+    }
+    /* Make entire card clickable via stretched pseudo-element while preserving accessible link semantics */
+    .article-title a::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+    }
+    .article-excerpt {
+      font-size: 0.98rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+    .article-highlights {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .article-highlights li {
+      padding: 0.28rem 0.65rem;
+      border-radius: var(--radius-sm);
+      background: var(--surface-muted);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .article-read-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding-block-start: 0.35rem;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    /* Bottom Pitch Banner */
+    .pitch-banner {
+      padding: clamp(1.75rem, 3.5vw, 2.75rem);
+      border-radius: var(--radius-lg);
+      background: var(--ink);
+      color: #f4f3ef;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.5rem 2rem;
+    }
+    .pitch-banner-copy {
+      max-inline-size: 40rem;
+      display: grid;
+      gap: 0.6rem;
+    }
+    .pitch-banner h2 { color: #ffffff; }
+    .pitch-banner p { color: #cfd8de; font-size: 0.98rem; }
+    .pitch-banner-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+    .btn-on-dark {
+      background: #ffffff;
+      color: var(--ink);
+      border-color: #ffffff;
+    }
+    .btn-on-dark:hover {
+      background: var(--surface-muted);
+      border-color: var(--surface-muted);
+    }
+
+    /* Identical Footer */
+    .site-footer { background: var(--ink); color: #d2dae0; border-block-start: 1px solid #2b343b; padding-block: 2.5rem; }
+    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.5rem; }
+    .footer-brand { color: #ffffff; }
+    .footer-brand p { font-size: 0.875rem; color: #b7c2ca; margin-block-start: 0.35rem; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; list-style: none; margin: 0; padding: 0; font-size: 0.875rem; }
+    .footer-links a { text-decoration: none; color: #e2e8ed; }
+    .footer-links a:hover { text-decoration: underline; }
+    .footer-bottom { margin-block-start: 1.5rem; padding-block-start: 1.25rem; border-block-start: 1px solid #2b343b; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 1.5rem; font-size: 0.8125rem; color: #aeb9c2; }
+
+    @media (forced-colors: active) {
+      .btn, .article-card, .pitch-banner { border: 1px solid CanvasText; }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-heading" class="skip-link visually-hidden">Skip to main content</a>
+
+  <!-- Identical Sticky Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="Supercraft Media home">
+        <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+          <rect width="32" height="32" rx="6" fill="#121619"/>
+          <path d="M8 11.5L16 7l8 4.5v9L16 25l-8-4.5v-9z" fill="none" stroke="#FAF9F6" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M16 16l8-4.5M16 16v9M16 16l-8-4.5" fill="none" stroke="#33B391" stroke-width="2" stroke-linejoin="round"/>
+        </svg>
+        <span>Supercraft Media</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary">
+        <ul>
+          <li><a href="index.html#solutions">Solutions</a></li>
+          <li><a href="index.html#roi-comparison">ROI Comparison</a></li>
+          <li><a href="index.html#case-studies">Case Studies</a></li>
+          <li><a href="3d-floor-plans.html">3D Floor Plans</a></li>
+          <li><a href="blog.html" aria-current="page">Blog</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="index.html#sample-form" class="btn btn-primary btn-sm header-cta">Get Free Sample</a>
+        <button type="button" class="menu-toggle" id="menu-open-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav-dialog">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"/>
+            <line x1="4" y1="12" x2="20" y2="12"/>
+            <line x1="4" y1="17" x2="20" y2="17"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <dialog id="mobile-nav-dialog" class="mobile-nav" aria-label="Site navigation" closedby="any">
+    <div class="mobile-nav-head">
+      <strong>Supercraft Media</strong>
+      <button type="button" class="mobile-nav-close" id="menu-close-btn" aria-label="Close navigation menu">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="6" y1="6" x2="18" y2="18"/>
+          <line x1="18" y1="6" x2="6" y2="18"/>
+        </svg>
+      </button>
+    </div>
+    <ul>
+      <li><a href="index.html#solutions" data-close-nav>Solutions</a></li>
+      <li><a href="index.html#roi-comparison" data-close-nav>ROI Comparison</a></li>
+      <li><a href="index.html#case-studies" data-close-nav>Case Studies</a></li>
+      <li><a href="3d-floor-plans.html" data-close-nav>3D Floor Plans</a></li>
+      <li><a href="blog.html" aria-current="page" data-close-nav>Blog</a></li>
+    </ul>
+    <a href="index.html#sample-form" class="btn btn-primary" style="inline-size: 100%;" data-close-nav>Get Free Sample</a>
+  </dialog>
+
+  <main id="top">
+    <!-- Blog Hero -->
+    <header class="blog-hero">
+      <div class="container">
+        <div class="blog-hero-inner">
+          <p class="eyebrow">Supercraft Media Blog</p>
+          <h1 id="main-heading" tabindex="-1">Visual Production Playbooks &amp; AI Studio Guides</h1>
+          <p class="blog-lead">
+            Practical breakdowns, real visual examples, and cost-saving strategies showing how small businesses and growing brands produce studio-grade campaigns in a fraction of the usual time and budget.
+          </p>
+        </div>
+      </div>
+    </header>
+
+    <!-- Articles List -->
+    <section class="section" aria-labelledby="articles-heading">
+      <div class="container">
+        <div class="articles-header">
+          <h2 id="articles-heading">Latest Articles</h2>
+          <span class="article-count">1 published guide</span>
+        </div>
+
+        <ol class="article-list">
+          <li>
+            <article class="article-card article-card--featured">
+              <figure class="article-thumb">
+                <img
+                  src="assets/blog/nano-banana-3/solis-lifestyle-1200w.webp"
+                  srcset="assets/blog/nano-banana-3/solis-lifestyle-800w.webp 800w, assets/blog/nano-banana-3/solis-lifestyle-1200w.webp 1152w"
+                  sizes="(max-width: 54rem) 100vw, 52vw"
+                  alt="Editorial sunlit lifestyle photograph of a frosted amber glass Solis Botanicals dropper bottle on natural travertine stone generated with Google Nano Banana 3"
+                  width="1152"
+                  height="864"
+                  fetchpriority="high"
+                  decoding="sync"
+                >
+              </figure>
+              <div class="article-content">
+                <div class="article-badges">
+                  <span class="tag-pill tag-pill--featured">Featured Guide</span>
+                  <span class="tag-pill">AI Visual Strategy</span>
+                </div>
+                <div class="article-meta">
+                  <time datetime="2026-12-27">December 27, 2026</time>
+                  <span aria-hidden="true">&bull;</span>
+                  <span>6 min read</span>
+                  <span aria-hidden="true">&bull;</span>
+                  <span>Includes live before/after example</span>
+                </div>
+                <h3 class="article-title">
+                  <a href="nano-banana-3-for-small-business.html">How Google Nano Banana 3 Gives Small Businesses Agency-Grade Product Visuals</a>
+                </h3>
+                <p class="article-excerpt">
+                  See how Google&rsquo;s Nano Banana 3 image model turns a single plain product photo into sunlit editorial lifestyle shots, exact-HEX launch ads, and seasonal packaging mockups—without booking a studio or losing hours to trial-and-error prompting.
+                </p>
+                <ul class="article-highlights" aria-label="Topics covered in this article">
+                  <li>Product Mockups</li>
+                  <li>Object-Level Edits</li>
+                  <li>Exact HEX Brand Ads</li>
+                  <li>Before/After Demo</li>
+                </ul>
+                <span class="article-read-cta" aria-hidden="true">Read Full Article &rarr;</span>
+              </div>
+            </article>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Bottom Studio CTA -->
+    <section class="section section-muted" aria-labelledby="blog-cta-heading">
+      <div class="container">
+        <div class="pitch-banner on-dark">
+          <div class="pitch-banner-copy">
+            <p class="eyebrow" style="color: #f3b888;">Done-For-You Production</p>
+            <h2 id="blog-cta-heading">Want These Results Without Breaking Your Head?</h2>
+            <p>
+              Send us one product photo, packaging concept, or 2D floor plan and we will construct a free custom sample tailored to your brand inside 48 hours.
+            </p>
+          </div>
+          <div class="pitch-banner-actions">
+            <a href="index.html#sample-form" class="btn btn-on-dark">Claim Your Free Sample</a>
+            <a href="mailto:hello@supercraftmedia.com" class="btn btn-primary">Email Our Producers</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Identical Footer -->
+  <footer class="site-footer on-dark">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <a href="index.html" class="brand" style="color: #ffffff;">
+            <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
+              <rect width="32" height="32" rx="6" fill="#232c33"/>
+              <path d="M8 11.5L16 7l8 4.5v9L16 25l-8-4.5v-9z" fill="none" stroke="#FAF9F6" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M16 16l8-4.5M16 16v9M16 16l-8-4.5" fill="none" stroke="#6ee7c8" stroke-width="2" stroke-linejoin="round"/>
+            </svg>
+            <span>Supercraft Media</span>
+          </a>
+          <p>Commercial product visuals, B2B hardware renders &amp; interactive 3D floor plans.</p>
+        </div>
+        <nav aria-label="Footer">
+          <ul class="footer-links">
+            <li><a href="index.html#solutions">Solutions</a></li>
+            <li><a href="index.html#roi-comparison">ROI Comparison</a></li>
+            <li><a href="index.html#case-studies">Case Studies</a></li>
+            <li><a href="3d-floor-plans.html">3D Floor Plans</a></li>
+            <li><a href="blog.html" aria-current="page">Blog</a></li>
+            <li><a href="index.html#sample-form">Free Sample</a></li>
+            <li><a href="mailto:hello@supercraftmedia.com">hello@supercraftmedia.com</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Supercraft Media. All rights reserved.</span>
+        <span>48-Hour Turnaround &bull; Zero Shipping Required &bull; Full Commercial Rights</span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="blog-index.js"></script>
+</body>
+</html>
