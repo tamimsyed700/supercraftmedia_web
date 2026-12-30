@@ -27,7 +27,7 @@ function makePresets(layout) {
       {
         id: 'living',
         label: 'Living & Kitchen',
-        name: 'Level 1 — Living/Dining & Galley Kitchen',
+        name: 'Level 1: Living/Dining & Galley Kitchen',
         meta: "Living 12'-0\" × 11'-7\" · Galley R/Range/DW",
         desc: 'Open living/dining zone with patio access paired with a streamlined vertical galley kitchen and adjacent coat closet.',
         pos: [-24, 13, 18],
@@ -36,7 +36,7 @@ function makePresets(layout) {
       {
         id: 'primary',
         label: 'Primary Suite',
-        name: 'Level 1 — Primary Bedroom & Bath',
+        name: 'Level 1: Primary Bedroom & Bath',
         meta: "Primary 10'-10\" × 14'-0\" · Walk-In Closet",
         desc: 'Main-floor primary bedroom with dual windows, reach-in + spacious walk-in closets, and full alcove-tub bathroom.',
         pos: [24, 14, -18],
@@ -45,7 +45,7 @@ function makePresets(layout) {
       {
         id: 'bed2',
         label: 'Bed 2 & Laundry',
-        name: 'Level 2 — Bedroom 2, W/D & Bath 2',
+        name: 'Level 2: Bedroom 2, W/D & Bath 2',
         meta: "Bed 2 11'-4\" × 13'-10\" · In-Unit Laundry",
         desc: 'Generous second bedroom with spacious walk-in closet, dedicated washer/dryer alcove, and full second bathroom.',
         pos: [-24, l2y + 15, 16],
@@ -54,7 +54,7 @@ function makePresets(layout) {
       {
         id: 'den',
         label: 'Bed 3 & Den',
-        name: 'Level 2 — Bedroom 3 & Home-Office Den',
+        name: 'Level 2: Bedroom 3 & Home-Office Den',
         meta: "Bed 3 11'-5\" × 11'-4\" · Den 11'-5\" × 8'-2\"",
         desc: 'Third bedroom with walk-in closet plus a bright open den staged for remote work right off the upper stair landing.',
         pos: [24, l2y + 15, 18],
@@ -69,10 +69,10 @@ function makePresets(layout) {
       label: layout === 'side' ? 'Both Levels' : layout === 'level1' ? 'Level 1' : 'Level 2',
       name:
         layout === 'side'
-          ? '3BR + Den Duplex — Both Levels Side-by-Side'
+          ? '3BR + Den Duplex: Both Levels Side-by-Side'
           : layout === 'level1'
-            ? 'Level 1 — Living, Kitchen & Primary Suite'
-            : 'Level 2 — Bedrooms 2 & 3, Den & Laundry',
+            ? 'Level 1: Living, Kitchen & Primary Suite'
+            : 'Level 2: Bedrooms 2 & 3, Den & Laundry',
       meta: '3 Bed · 2 Bath · Den · 3 Walk-In Closets · In-Unit W/D',
       desc: 'Drag to orbit 360°, scroll to zoom, switch to Stacked 2-Story mode, or start the guided room-by-room 3D tour.',
       pos: layout === 'side' ? [0, 48, 46] : [0, 34, 34],
@@ -90,7 +90,7 @@ function makePresets(layout) {
     {
       id: 'living',
       label: 'Living & Kitchen',
-      name: 'Level 1 — Living/Dining & Galley Kitchen',
+      name: 'Level 1: Living/Dining & Galley Kitchen',
       meta: "Living 12'-0\" × 11'-7\" · Fridge, Range, Sink & DW",
       desc: 'Sunlit living/dining room with patio door and compact 4-seat dining table connected to the full galley kitchen.',
       pos: [l1x - 21, 17, 17],
@@ -99,7 +99,7 @@ function makePresets(layout) {
     {
       id: 'primary',
       label: 'Primary Suite',
-      name: 'Level 1 — Primary Bedroom, Closets & Bath',
+      name: 'Level 1: Primary Bedroom, Closets & Bath',
       meta: "Primary 10'-10\" × 14'-0\" · Dual Closets",
       desc: 'Private main-level primary suite with king/queen bed clearance, reach-in + spacious walk-in closet, and full bath.',
       pos: [l1x + 21, 18, -17],
@@ -108,7 +108,7 @@ function makePresets(layout) {
     {
       id: 'bed2',
       label: 'Bed 2 & W/D',
-      name: 'Level 2 — Bedroom 2, Walk-In Closet & Laundry',
+      name: 'Level 2: Bedroom 2, Walk-In Closet & Laundry',
       meta: "Bed 2 11'-4\" × 13'-10\" · In-Unit W/D + Bath 2",
       desc: 'Large upper bedroom with spacious walk-in closet, separate laundry alcove, and full tub/shower bathroom.',
       pos: [l2x - 21, 18, 16],
@@ -117,7 +117,7 @@ function makePresets(layout) {
     {
       id: 'den',
       label: 'Bed 3 & Den',
-      name: 'Level 2 — Bedroom 3 & Open Work-From-Home Den',
+      name: 'Level 2: Bedroom 3 & Open Work-From-Home Den',
       meta: "Bed 3 11'-5\" × 11'-4\" · Den 11'-5\" × 8'-2\"",
       desc: 'Third bedroom with walk-in closet overlooking a bright bonus den furnished with oak desk and reading chair.',
       pos: [l2x + 22, 18, 17],

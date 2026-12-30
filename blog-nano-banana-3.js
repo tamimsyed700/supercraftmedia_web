@@ -385,7 +385,7 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
         source: 'blog-nano-banana-3',
         work_email: email,
         industry: 'Small Business / D2C',
-        bottleneck: notes ? `${goal} — ${notes}` : goal,
+        bottleneck: notes ? `${goal}: ${notes}` : goal,
         asset_link: assetLink,
         page_url: window.location.href
       });

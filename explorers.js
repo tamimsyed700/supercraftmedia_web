@@ -273,7 +273,7 @@ const B2B_HOTSPOTS = [
     pos: { assembled: [25, 60], exploded: [25, 60], cutaway: [25, 60] },
     title: 'Anodized Aluminum Chassis',
     meta: '2U Rack · IP54 Rated',
-    desc: 'Machined bead-blasted enclosure rendered directly from STEP CAD—showing bevel tolerances and mounting ears before tooling closes.'
+    desc: 'Machined bead-blasted enclosure rendered directly from STEP CAD, showing bevel tolerances and mounting ears before tooling closes.'
   },
   {
     id: 'thermal',

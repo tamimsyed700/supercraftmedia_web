@@ -115,7 +115,7 @@ function updateLightboxView() {
   img.dataset.square = item.square ? 'true' : 'false';
 
   title.textContent = item.title;
-  meta.textContent = `${brand.brand} — Full-HD WebP concept preview (1920w, quality 92)`;
+  meta.textContent = `${brand.brand} · Full-HD WebP concept preview (1920w, quality 92)`;
   counter.textContent = `${lightboxIndex + 1} / ${brand.items.length}`;
 }
 

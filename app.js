@@ -30,7 +30,7 @@ const MAKE_WEBHOOK_URL = 'https://hook.us2.make.com/qw5v4hojglthjysrk8itk699yyl2
   const postLeadToMake = async (payload) => {
     const endpoint = MAKE_WEBHOOK_URL.trim();
     if (isPlaceholderWebhook(endpoint)) {
-      console.info('[Supercraft preview] Webhook placeholder active — payload not sent:', payload);
+      console.info('[Supercraft preview] Webhook placeholder active; payload not sent:', payload);
       return { preview: true };
     }
 
@@ -605,7 +605,7 @@ const MAKE_WEBHOOK_URL = 'https://hook.us2.make.com/qw5v4hojglthjysrk8itk699yyl2
           prefillBottomEmail(email);
 
           if (heroDone && heroDoneSummary) {
-            const previewTag = result.preview ? ' (preview mode — webhook URL placeholder active)' : '';
+            const previewTag = result.preview ? ' (preview mode: webhook URL placeholder active)' : '';
             heroDoneSummary.textContent = `We saved ${email}${previewTag} and pre-filled the brief below so you never type it twice.`;
             heroForm.hidden = true;
             heroDone.hidden = false;
@@ -722,7 +722,7 @@ const MAKE_WEBHOOK_URL = 'https://hook.us2.make.com/qw5v4hojglthjysrk8itk699yyl2
 
         if (formSuccess && formSuccessSummary) {
           const linkNote = assetLink ? ` using your reference link (${assetLink})` : '';
-          formSuccessSummary.textContent = `Got it — we prepared a ${industry} sample request focused on "${bottleneck}"${linkNote}. A senior producer will send proof timelines to ${email} within 1 business day.`;
+          formSuccessSummary.textContent = `Got it! We prepared a ${industry} sample request focused on "${bottleneck}"${linkNote}. A senior producer will send proof timelines to ${email} within 1 business day.`;
           leadForm.hidden = true;
           formSuccess.hidden = false;
           if (formSuccessHeading) formSuccessHeading.focus();
